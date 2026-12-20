@@ -7,8 +7,10 @@ const SPAR = new THREE.MeshLambertMaterial({ color: 0x2b2f36 });
 const BRIDLE = new THREE.LineBasicMaterial({ color: 0x33363d });
 const loader = new THREE.TextureLoader();
 const base = import.meta.env.BASE_URL;
+let use = {}; // material overrides for the kite being built (see buildKite)
 
 function sailMaterial(name, fallback) {
+  if (use.sail) return use.sail;
   // Slight emissive glow: sunlit ripstop reads bright even when seen from the shaded side.
   const mat = new THREE.MeshLambertMaterial({ color: fallback, side: THREE.DoubleSide, emissive: fallback, emissiveIntensity: 0.35 });
   loader.load(`${base}assets/sail-${name}.jpg`, (tex) => {
@@ -59,13 +61,13 @@ function fitUV(g) {
 function lines(pairs) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pairs.flat(2), 3));
-  return new THREE.LineSegments(g, BRIDLE);
+  return new THREE.LineSegments(g, use.bridle ?? BRIDLE);
 }
 
 function assemble(sail, spars, bridle, anchors) {
   const group = new THREE.Group();
   group.add(sail);
-  if (spars.length) group.add(new THREE.Mesh(mergeGeometries(spars), SPAR));
+  if (spars.length) group.add(new THREE.Mesh(mergeGeometries(spars), use.spar ?? SPAR));
   if (bridle) group.add(bridle);
   const out = {};
   for (const [name, p] of Object.entries(anchors)) {
@@ -168,9 +170,12 @@ const BUILDERS = {
 
 export const KITE_VIS_SCALE = 2.4; // kites are drawn larger than life so they read at 50 m
 
-export function buildKite(id, size) {
+/** opts: { sail, spar, bridle } replace the default materials (no photo texture is loaded); scale replaces the world-scale boost. */
+export function buildKite(id, size, { scale = KITE_VIS_SCALE, ...materials } = {}) {
+  use = materials;
   const kite = BUILDERS[id]();
-  kite.group.scale.setScalar(size * KITE_VIS_SCALE);
+  use = {};
+  kite.group.scale.setScalar(size * scale);
   kite.group.name = id;
   return kite;
 }
