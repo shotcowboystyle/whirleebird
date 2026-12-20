@@ -25,7 +25,7 @@ q { quotes: '“' '”'; font-style: italic; }
 :focus-visible { outline: 1.5px solid var(--coral); outline-offset: 4px; }
 .sr-only { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .label { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: var(--indigo-soft); }
-cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--indigo-soft); white-space: nowrap; }
+cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--indigo-soft); white-space: nowrap; }
 
 .page {
   position: relative; height: 100dvh; display: grid;
@@ -47,16 +47,16 @@ cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font
 .head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .head-note { font-size: 14px; line-height: 1.4; color: var(--indigo-soft); font-style: italic; }
 .links { display: flex; gap: 22px; }
-.links a { color: var(--indigo); letter-spacing: 0.26em; padding: 4px 0; text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color 0.3s; }
+.links a { color: var(--indigo); font-size: 11px; letter-spacing: 0.26em; padding: 4px 0; text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color 0.3s; }
 .links a:hover { border-color: var(--coral); }
 
 /* ---------- left panel ---------- */
 .panel { grid-area: panel; align-self: center; min-height: 0; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: clamp(4px, 1.6dvh, 24px) 8px; margin: 0 -8px; }
 .numeral-wrap { position: relative; height: calc(var(--num) * 0.86); margin-left: -0.06em; flex: none; }
 .numeral { position: absolute; left: 0; bottom: 0; font-weight: 300; font-size: var(--num); line-height: 0.78; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1.1px var(--indigo); font-variant-numeric: lining-nums; white-space: nowrap; }
-.numeral sup { font-size: 0.15em; -webkit-text-stroke: 0; color: var(--coral); letter-spacing: 0.2em; vertical-align: 0.1em; margin-left: 0.25em; font-family: var(--sans); font-weight: 500; }
+.numeral sup { font-size: 0.15em; -webkit-text-stroke: 0; color: var(--indigo-soft); letter-spacing: 0.2em; vertical-align: 0.1em; margin-left: 0.25em; font-family: var(--sans); font-weight: 500; }
 .stepof { margin: clamp(10px, 2.4dvh, 26px) 0 6px; }
-.stepname { margin: 0; font-weight: 400; font-style: italic; font-size: clamp(22px, min(2.3vw, 3.9dvh), 32px); line-height: 1.1; }
+.stepname { margin: 0; font-weight: 400; font-style: italic; font-size: clamp(22px, min(2.3vw, 3.9dvh), 32px); line-height: 1.1; text-wrap: balance; }
 .instr { margin-top: clamp(6px, 1.3dvh, 12px); font-size: clamp(15px, min(1.3vw, 2.15dvh), 18px); line-height: 1.45; color: var(--text); }
 .instr p + p { margin-top: 0.55em; }
 .instr b { color: var(--indigo); font-weight: 600; }
@@ -123,8 +123,8 @@ cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font
 .leaders line { stroke: var(--indigo); stroke-width: 0.8; opacity: 0.38; }
 .leaders circle { fill: var(--paper); stroke: var(--indigo); stroke-width: 1; }
 .leaders .on { stroke: var(--coral); opacity: 1; }
-.parts { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: clamp(2px, 0.8dvh, 8px); }
-.part { appearance: none; border: 0; background: none; cursor: pointer; padding: 5px 2px; font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--indigo-soft); border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
+.parts { position: absolute; inset: 0; pointer-events: none; }
+.part { position: absolute; right: 2px; transform: translateY(-50%); pointer-events: auto; appearance: none; border: 0; background: none; cursor: pointer; padding: 5px 2px; font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--indigo-soft); border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
 .part:hover { color: var(--indigo); }
 .part[aria-checked='true'] { color: var(--indigo); border-bottom-color: var(--coral); }
 .schematic { position: absolute; left: 4%; right: 4%; bottom: 5%; height: 44px; }
@@ -134,7 +134,7 @@ cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font
 .wind-word { position: absolute; left: 17%; top: -12px; font-size: 8.5px; }
 .spot { appearance: none; position: absolute; top: 36px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 1px solid var(--indigo); background: var(--paper); cursor: pointer; font-family: var(--sans); font-size: 10px; font-weight: 500; display: grid; place-items: center; padding: 0; transition: background 0.3s, color 0.3s, border-color 0.3s; }
 .spot[aria-checked='true'] { background: var(--coral); border-color: var(--coral); color: #24130d; }
-.orbit-hint { position: absolute; right: 4px; top: 6px; display: flex; align-items: center; gap: 8px; transition: opacity 0.8s; pointer-events: none; }
+.orbit-hint { position: absolute; right: 0; bottom: 4px; display: flex; align-items: center; gap: 8px; transition: opacity 0.8s; pointer-events: none; }
 .orbit-hint svg { width: 18px; height: 18px; fill: none; stroke: var(--indigo-soft); stroke-width: 1.1; }
 .stage.moved .orbit-hint { opacity: 0.35; }
 .fallback { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-size: 15px; color: var(--text); text-align: center; }
@@ -188,7 +188,8 @@ cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font
 
 /* Roomy windows: the copy block keeps one height, so the numeral and the prev/next buttons hold still between chapters. */
 @media (min-width: 861px) and (min-height: 621px) {
-  .instr { min-height: min(13em, 27dvh); }
+  .sheet { grid-row: 2; }
+  .instr { min-height: min(9em, 20dvh); }
   .slot, .slot:empty { display: flex; min-height: 36px; }
 }
 
@@ -215,15 +216,15 @@ cite.src { font-family: var(--sans); font-style: normal; font-size: 0.56em; font
   .pickers { margin-top: 12px; gap: 8px 14px; padding-bottom: 8px; }
   .tile { width: 28px; height: 28px; }
   .chip { height: 32px; padding: 0 11px; letter-spacing: 0.14em; }
+  .field select { font-size: 16px; }
   .rail { padding: 2px 0 0; }
   .rail .dot span { display: none; }
   .rail ol { max-width: none; }
   .rail ol::before, .rail .fill { top: 10px; }
   .dot i { width: 13px; height: 13px; }
-  .orbit-hint { top: auto; bottom: 4px; right: 0; }
 }
 @media (max-width: 860px) and (orientation: portrait) {
-  .page { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: 'head' 'stage' 'rail' 'panel'; padding: 12px 16px 10px; row-gap: 4px; }
+  .page { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: 'head' 'stage' 'rail' 'panel'; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); row-gap: 4px; }
   .panel { align-self: end; }
   .sheet { grid-column: 1; grid-row: stage-start / panel-end; align-self: end; height: min(66dvh, 100%); width: auto; justify-self: stretch; margin: 0 -8px; transform: translateY(28px); padding: 12px 14px; }
   .sheet.fit { align-self: end; height: auto; }

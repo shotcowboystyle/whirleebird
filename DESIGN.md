@@ -26,7 +26,7 @@ Variables live in `src/home.css`. Values are there; this lists where each may be
 - `--coral`: the only accent. Selected state, current rail dot, focus ring, kite sail. Never a background for text blocks. (user)
 - `--hair`: every rule and resting border, 1px. (user)
 - Type: `--serif` for title, chapter name, body. `--sans` only for uppercase labels, chips, kbd. No web fonts. (user)
-- Labels: `.label` is 10px, weight 500, wide tracking, uppercase. Kept at 10px because the reference specifies it. (user)
+- Labels: `.label` is 10px, weight 500, wide tracking, uppercase. Kept at 10px because the reference specifies it. (user) Exception: the masthead links are 11px so they stay readable on phones. (user)
 - Numeral: outlined, transparent fill, sized by `--num`. Hero is `00`, chapters `01` to `12`. (agent)
 - Shape: circles for buttons and dots, full-radius pills for chips and selects, square tiles for pickers, square corners on the Details layer. No drop shadows except the kite's ground shadow. (agent)
 - Motion: `--ease` for every CSS transition, 0.3s for hover, 0.4 to 0.6s for layer and rail. Kite and camera move through GSAP in `src/home.js`. (agent)
@@ -46,6 +46,10 @@ Variables live in `src/home.css`. Values are there; this lists where each may be
 - The kite is the only 3D subject. No landscape, sky, fog, environment map or post-processing. (user)
 - Flat shading, canvas-drawn sail patterns, indigo spars. No photo textures. (user)
 - Context is drawn as thin indigo line work: floor hairline, soft shadow, wind streaks, the spot schematic. (agent)
+- The coral glow (`.sun`) trails the kite; it never sits on empty stage. (user)
+- Anatomy labels sit level with their anchor points so leader lines never cross. (user)
+- Flying lines fade out before the stage edge; the tail only rests on the floor in chapters that draw one. (user)
+- The orbit hint sits at the stage's bottom-right on every size. (user)
 - Each chapter has at most one small control. (user)
 
 ## Components
@@ -60,7 +64,7 @@ Plain HTML and CSS, no component library. Reuse these before drawing anything ne
 - `.dot`: rail step. Done = indigo fill, current = coral.
 - `.sheet`: the Details layer with header, paged body, footer and pager.
 - `.part`, `.spot`: on-stage radio items for anatomy labels and field markers.
-- `<cite class="src">`: source tag after a sourced sentence. Keep it on every sourced fact.
+- `<cite class="src">`: source tag after a sourced sentence. Keep it on every sourced fact. Built by `c()` in `src/home/chapters.js`: AKA shows as "Kitefliers Assn." and AKA web as "kite.org" ("AKA" reads as "also known as"); the full source name is in `title`.
 
 ## Reference pages
 
@@ -72,6 +76,7 @@ Plain HTML and CSS, no component library. Reuse these before drawing anything ne
 - 2026-12-19: kite alone on the stage; the meadow scene lives only in `classic.html` and `simulator.html`. (user)
 - 2026-12-19: kite type and sail pattern are persistent choices; the steer chapter forces the sport kite and says so. (user)
 - 2026-12-19: direction confirmed after the build shipped to whirleebird.com. (user)
+- 2026-12-20: review fixes: on desktop the Details layer covers the stage row only, so the chapter rail stays visible; "/12" is indigo-soft, not coral; the header note says twelve chapters. (user)
 
 ## Do not
 

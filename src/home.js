@@ -205,6 +205,8 @@ function createStage() {
   const shadowEl = $('shadow');
   const partsEl = $('parts');
   const leadersEl = $('leaders');
+  const sunEl = document.querySelector('.sun');
+  const glow = { x: NaN, y: 0 };
 
   function setKite(id, sailId) {
     if (id === kiteId && sailId === kiteSail) return;
@@ -238,12 +240,7 @@ function createStage() {
     measureParts();
   }
   function measureParts() {
-    const r = el.getBoundingClientRect();
-    for (const p of parts) {
-      const b = p.btn.getBoundingClientRect();
-      p.x = b.left - r.left - 8;
-      p.y = b.top - r.top + b.height / 2;
-    }
+    for (const p of parts) p.x = size.w - 2 - p.btn.offsetWidth - 8;
   }
 
   function resize() {
@@ -302,7 +299,7 @@ function createStage() {
         v3.lerp(v2.set(v2.x + r * Math.cos(ang), v2.y + r * Math.sin(ang), v2.z), helix);
       }
       p.setXYZ(i, v3.x, v3.y, v3.z);
-      col.setXYZW(i, lineInk.r, lineInk.g, lineInk.b, fade ? clamp(1 - (s - 0.04) / 0.2, 0, 1) : 1);
+      col.setXYZW(i, lineInk.r, lineInk.g, lineInk.b, fade ? clamp(1 - (s - 0.02) / 0.12, 0, 1) : 1);
     }
     p.needsUpdate = col.needsUpdate = true;
   }
@@ -342,10 +339,11 @@ function createStage() {
     const seg = (TAIL_LEN * cur.k) / (TN - 1);
     const anchor = kite.anchors.tail.getWorldPosition(v);
     const { pts, prev } = tail;
+    const ground = ch.floor ? FLOOR + 0.01 : -Infinity; // the tail only lies down where the floor is drawn
     if (tail.fresh || reduced || anchor.distanceTo(pts[0]) > 1.2) {
       for (let i = 0; i < TN; i++) {
-        pts[i].copy(anchor).y = Math.max(FLOOR + 0.01, anchor.y - i * seg);
-        if (pts[i].y === FLOOR + 0.01) pts[i].x += (i * seg - (anchor.y - FLOOR)) * 0.9;
+        pts[i].copy(anchor).y = Math.max(ground, anchor.y - i * seg);
+        if (pts[i].y === ground) pts[i].x += (i * seg - (anchor.y - FLOOR)) * 0.9;
         prev[i].copy(pts[i]);
       }
       tail.fresh = false;
@@ -358,15 +356,15 @@ function createStage() {
         v2.subVectors(p, prev[i]).multiplyScalar(0.9);
         prev[i].copy(p);
         p.add(v2);
-        p.x += (0.8 * wind + Math.sin(t * 9 + i * 0.9) * 2.2 * wind) * step * step;
-        p.y += -7 * step * step;
+        p.x += (0.8 * wind + Math.sin(t * 4 + i * 0.45) * 1.2 * wind) * step * step;
+        p.y += -12 * step * step;
         p.z += -3.2 * wind * step * step;
       }
       for (let it = 0; it < 3; it++) {
         for (let i = 1; i < TN; i++) {
           v2.subVectors(pts[i], pts[i - 1]);
           pts[i].copy(pts[i - 1]).addScaledVector(v2, seg / (v2.length() || 1));
-          if (pts[i].y < FLOOR + 0.01) pts[i].y = FLOOR + 0.01;
+          if (pts[i].y < ground) pts[i].y = ground;
         }
       }
     }
@@ -396,7 +394,15 @@ function createStage() {
     pos.needsUpdate = true;
   }
 
-  function updateOverlays(ch) {
+  function updateOverlays(ch, dt) {
+    // The glow trails the kite, so it never sits on empty stage.
+    const k = toScreen(v.set(cur.x, cur.y, cur.z));
+    if (Number.isNaN(glow.x) || !dt) Object.assign(glow, { x: k.x, y: k.y });
+    else {
+      glow.x += (k.x - glow.x) * Math.min(1, 2.5 * dt);
+      glow.y += (k.y - glow.y) * Math.min(1, 2.5 * dt);
+    }
+    sunEl.style.transform = `translate(${(glow.x - size.w / 2).toFixed(1)}px, ${(glow.y - size.h * 0.47).toFixed(1)}px) translate(-50%, -50%)`;
     if (ch.floor) {
       const fy = toScreen(v.set(0, FLOOR, 0)).y;
       floorEl.style.transform = `translate(-50%, ${fy.toFixed(1)}px)`;
@@ -408,8 +414,15 @@ function createStage() {
       shadowEl.style.opacity = (0.2 + 0.8 * lift).toFixed(3);
     } else shadowEl.style.opacity = 0;
     if (ch.control?.type === 'parts') {
+      // Each label sits level with its point, nudged apart just enough not to overlap, so leaders run nearly flat and never cross.
+      const gap = Math.min(26, (size.h - 24) / parts.length);
+      for (const p of parts) p.a = toScreen(kite.anchors[p.key].getWorldPosition(new THREE.Vector3()));
+      const order = [...parts].sort((m, n) => m.a.y - n.a.y);
+      order.forEach((p, i) => (p.y = Math.max(p.a.y, i ? order[i - 1].y + gap : 12)));
+      for (let i = order.length - 1; i >= 0; i--) order[i].y = Math.min(order[i].y, i < order.length - 1 ? order[i + 1].y - gap : size.h - 12);
       for (const p of parts) {
-        const a = toScreen(kite.anchors[p.key].getWorldPosition(v));
+        const a = p.a;
+        p.btn.style.top = `${p.y.toFixed(1)}px`;
         p.line.setAttribute('x1', a.x.toFixed(1));
         p.line.setAttribute('y1', a.y.toFixed(1));
         p.line.setAttribute('x2', p.x.toFixed(1));
@@ -446,7 +459,7 @@ function createStage() {
     updateLines(ch);
     updateTail(ch, dt, t);
     updateStreaks(ch, dt, t);
-    updateOverlays(ch);
+    updateOverlays(ch, dt);
     renderer.render(scene, camera);
   }
 
@@ -562,7 +575,7 @@ function fillPanel() {
   $('numeral').innerHTML = `${String(index).padStart(2, '0')}<sup>/${CHAPTERS.length - 1}</sup>`;
   $('stepOf').textContent = (ch.label ?? `Chapter ${index} of ${CHAPTERS.length - 1}`) + (ch.note ? ` · ${ch.note}` : '');
   $('stepName').textContent = ch.title;
-  $('detailsBtn').hidden = !ch.details;
+  $('detailsBtn').hidden = $('escKey').hidden = !ch.details;
   renderSlot();
   updateLines();
 }

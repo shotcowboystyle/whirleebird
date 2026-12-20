@@ -5,7 +5,12 @@ import { BEAUFORT, CRASHES, KITES, PATTERNS, SOURCES, SPOTS, ANATOMY, beaufortFo
 
 export const FLOOR = -1.25;
 
-const c = (src) => `<cite class="src">${src}</cite>`;
+// "AKA" reads as "also known as", so the two Kitefliers Association sources get plainer short names on screen.
+const SHORT = { AKA: 'Kitefliers Assn.', 'AKA web': 'kite.org' };
+const c = (src) => {
+  const keys = [...new Set(src.split(' · '))];
+  return `<cite class="src" title="${keys.map((k) => SOURCES[k] ?? k).join('; ')}">${keys.map((k) => SHORT[k] ?? k).join(' · ')}</cite>`;
+};
 const lerp = (a, b, p) => a + (b - a) * p;
 const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const TAU = Math.PI * 2;
@@ -367,7 +372,7 @@ export const CHAPTERS = [
       `<q>Fly a kite. Just for the health of it.</q> ${c('Kite Guys')} <q>See you in the sky!</q> ${c('Prof. Kite')}`,
       '#Sources',
       'Every fact here comes from these sources, collected in a Gemini Notebook. Where they disagree, the guide shows both.',
-      ...Object.entries(SOURCES).map(([k, v]) => `<b>${k}</b>: ${v}`),
+      ...Object.entries(SOURCES).map(([k, v]) => `<b>${SHORT[k] ?? k}</b>: ${v}`),
       'Illustrations in the classic guide and the wind ambience were generated with AI. The simulator is a simplified teaching model, not an aerodynamic one.',
     ],
     cam: { yaw: -0.45, pitch: 0.1, y: -0.2 }, floor: true, still: 9,
