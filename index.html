@@ -4,447 +4,132 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Whirleebird — Learn to fly a kite</title>
-    <meta name="description" content="An interactive 3D field guide to flying kites: reading the wind, launching, steering, staying up in every kind of wind, and why kites crash." />
+    <meta name="description" content="An interactive field guide to flying kites, one chapter per screen: reading the wind, launching, steering, staying up in every kind of wind, and why kites crash." />
     <meta property="og:title" content="Whirleebird — Learn to fly a kite" />
     <meta property="og:description" content="Interactive 3D guide and flight simulator for single- and dual-line kites." />
     <meta property="og:image" content="/assets/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f7f3ec" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet" />
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
   </head>
   <body>
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div id="labels"></div>
+    <div class="page" id="page">
+      <header class="head">
+        <a class="brand" href="#hero" aria-label="Whirleebird, back to the start">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 27 13 16 24 5 13Z" fill="#e76f51" /><path d="M16 2v22M5 13h22" stroke="#264653" stroke-width="1.4" fill="none" /><path d="M16 24c-2 2 2 3 0 5" stroke="#264653" stroke-width="1.2" fill="none" /></svg>
+          <span>
+            <span class="kicker label">A field guide to flying kites</span>
+            <span class="title">Whirleebird</span>
+          </span>
+        </a>
+        <div class="head-right">
+          <p class="head-note">Thirteen quiet chapters, one kite.</p>
+          <nav class="links label" aria-label="Other pages">
+            <a href="/simulator.html">Simulator</a>
+            <a href="/classic.html">Classic<span class="wide"> version</span></a>
+          </nav>
+        </div>
+      </header>
 
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="Whirleebird home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 27 13 16 24 5 13Z" fill="#ff7a59" /><path d="M16 2v22M5 13h22" stroke="#26303b" stroke-width="1.6" fill="none" /><path d="M16 24c-2 2 2 3 0 5" stroke="#26303b" stroke-width="1.4" fill="none" /></svg>
-        Whirleebird
-      </a>
-      <nav aria-label="Chapters">
-        <ol class="progress"></ol>
+      <section class="panel" aria-labelledby="stepName">
+        <div class="numeral-wrap swap" aria-hidden="true"><p class="numeral" id="numeral">00<sup>/12</sup></p></div>
+        <div class="heading swap">
+          <p class="stepof label" id="stepOf">An interactive field guide</p>
+          <h1 class="stepname" id="stepName">Learn to fly a kite</h1>
+        </div>
+        <div class="instr swap">
+          <p id="line1">From reading the wind on the ground to steering loops in the sky, one idea at a time.</p>
+          <p id="line2" class="second"></p>
+        </div>
+        <div class="slot swap" id="slot"></div>
+        <noscript><p class="instr">This version needs JavaScript. <a href="/classic.html">Read the classic guide</a> instead.</p></noscript>
+        <div class="controls">
+          <button type="button" class="ctl" id="prevBtn" aria-label="Previous chapter">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+          </button>
+          <button type="button" class="ctl primary" id="nextBtn" aria-label="Next chapter">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
+          </button>
+          <button type="button" class="pill" id="autoBtn" aria-pressed="false" aria-keyshortcuts="P"><span class="ad" aria-hidden="true"></span>Auto-play</button>
+          <button type="button" class="pill" id="detailsBtn" aria-expanded="false" aria-controls="sheet" hidden><span class="plus" aria-hidden="true"></span>Details</button>
+        </div>
+        <div class="pickers">
+          <div class="picker">
+            <p class="label" id="kiteLabel">Kite · <span id="kiteName"></span></p>
+            <div class="tiles" role="radiogroup" aria-labelledby="kiteLabel" id="kitePick"></div>
+          </div>
+          <div class="picker">
+            <p class="label" id="sailLabel">Sail · <span id="sailName"></span></p>
+            <div class="tiles" role="radiogroup" aria-labelledby="sailLabel" id="sailPick"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" id="stage" aria-label="The kite, drawn in three dimensions. Drag to turn it.">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="floor" id="floor" aria-hidden="true"></div>
+        <div class="shadow" id="shadow" aria-hidden="true"></div>
+        <canvas id="canvas" aria-hidden="true"></canvas>
+        <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+        <div class="parts" id="parts" role="radiogroup" aria-label="Kite part" hidden></div>
+        <div class="schematic" id="schematic" hidden>
+          <svg viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 36H296" />
+            <path d="M12 36l5-14 5 14M22 36l5-17 5 17M32 36l4-12 4 12" />
+            <path d="M196 36v-9m-4 3a4 5 0 1 1 8 0a4 5 0 1 1-8 0" />
+            <path d="M268 36V16m-5 2h10M263 18q-20 6-40 0" />
+            <path class="road" d="M276 36h18" />
+            <path d="M52 12h26m-5-4 5 4-5 4" />
+          </svg>
+          <span class="label wind-word" aria-hidden="true">wind</span>
+          <div class="spots" role="radiogroup" aria-label="Where to stand" id="spots"></div>
+        </div>
+        <div class="fallback">
+          <svg viewBox="0 0 200 260" role="img" aria-label="A diamond kite with a tail">
+            <path d="M100 14 168 96 100 190 32 96Z" fill="#e76f51" />
+            <path d="M100 14 32 96 100 190Z" fill="#264653" opacity=".16" />
+            <path d="M100 14v176M32 96h136" stroke="#264653" stroke-width="1.6" fill="none" />
+            <path d="M100 190c-14 16 14 24 0 40s10 18 2 26" stroke="#264653" stroke-width="1.4" fill="none" />
+          </svg>
+          <p>The 3D kite needs WebGL. <a href="/classic.html">Open the classic guide</a></p>
+        </div>
+        <p class="orbit-hint label" aria-hidden="true"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8" ry="3.2" /><path d="M15.5 5.2l2.2 2.2-2.9.9" /></svg>drag to orbit</p>
+      </section>
+
+      <nav class="rail" aria-label="Chapters">
+        <ol id="rail"><li class="fill" aria-hidden="true" id="railFill"></li></ol>
       </nav>
-      <button class="sound" type="button" aria-pressed="false" title="Wind sound">
-        <span class="sr-only">Wind sound</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" /><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-      </button>
-      <a class="to-sim" href="#simulator">Simulator</a>
-    </header>
 
-    <main>
-      <!-- 0 -->
-      <section class="chapter hero" data-chapter="hero" data-title="Start" id="top">
-        <div class="card">
-          <p class="eyebrow">An interactive field guide</p>
-          <h1>Learn to fly a kite</h1>
-          <p class="lead">From reading the wind on the ground to steering loops in the sky, with a live 3D meadow, six kite styles, and a flight simulator that crashes the same ways real kites do.</p>
-          <div class="cta">
-            <a class="btn primary" href="#anatomy">Start the lesson</a>
-            <a class="btn" href="#simulator">Jump to the simulator</a>
+      <aside class="sheet" id="sheet" role="dialog" aria-labelledby="sheetTitle" tabindex="-1" inert>
+        <header>
+          <p class="label" id="sheetTitle">Details</p>
+          <button type="button" class="ctl small" id="sheetClose" aria-label="Close details">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
+          </button>
+        </header>
+        <div class="sheet-body" id="sheetBody"><div class="pg" id="sheetPage"></div></div>
+        <footer>
+          <a class="label" id="sheetClassic" href="/classic.html">More in the classic guide →</a>
+          <div class="pager" id="pager">
+            <button type="button" class="ctl small" id="pgPrev" aria-label="Previous page of details">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+            </button>
+            <span class="label" id="pgNum" aria-live="polite">1 / 1</span>
+            <button type="button" class="ctl small" id="pgNext" aria-label="Next page of details">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
+            </button>
           </div>
-          <blockquote>"Especially for those who say, 'I could never get a kite to fly.'" <cite class="src">AKA</cite></blockquote>
-          <p class="scroll-hint" aria-hidden="true">Scroll</p>
-        </div>
-      </section>
+        </footer>
+      </aside>
 
-      <!-- 1 -->
-      <section class="chapter" data-chapter="anatomy" data-title="Meet the kite" id="anatomy">
-        <div class="card">
-          <p class="eyebrow">Chapter 1</p>
-          <h2>Meet the kite</h2>
-          <p>A kite is <q>a tethered aircraft that generates lift to overcome gravity</q>. It's named after the hawk called a kite. <cite class="src">AKA</cite></p>
-          <div class="seg" role="group" aria-label="Kite to inspect">
-            <button type="button" data-anatomy="diamond" aria-pressed="true">Diamond</button>
-            <button type="button" data-anatomy="delta" aria-pressed="false">Delta</button>
-          </div>
-          <div class="info" data-part-info aria-live="polite"><strong>Tap a label on the kite</strong> to learn what each part does.</div>
-          <ul class="facts">
-            <li><b>Vents</b> relieve pressure; <b>vanes</b> stabilize the kite like a rudder.</li>
-            <li>Bridles range from none to 2, 3 or 4 legs. Some kites have more than 50 bridle lines.</li>
-            <li>Bridle line is usually the same strength as the flying line. <cite class="src">AKA</cite></li>
-          </ul>
-        </div>
-      </section>
+      <footer class="foot">
+        <p class="label">Every fact comes from a named source</p>
+        <div class="keys label"><span><kbd>←</kbd><kbd>→</kbd>chapter</span><span><kbd>Home</kbd><kbd>End</kbd>first, last</span><span><kbd>P</kbd>auto-play</span><span><kbd>Esc</kbd>close details</span></div>
+      </footer>
+    </div>
+    <p class="sr-only" aria-live="polite" id="live"></p>
 
-      <!-- 2 -->
-      <section class="chapter" data-chapter="styles" data-title="Kite styles" id="styles">
-        <div class="card wide">
-          <p class="eyebrow">Chapter 2</p>
-          <h2>Kite styles and the wind they like</h2>
-          <p>A single-line kite <q>goes up and stays there</q>. A dual-line kite <q>goes where you tell it.</q> <cite class="src">Kite Guys</cite></p>
-          <div class="chips" role="group" aria-label="Kite style">
-            <button type="button" data-style="diamond" aria-pressed="true">Diamond</button>
-            <button type="button" data-style="delta" aria-pressed="false">Delta</button>
-            <button type="button" data-style="sled" aria-pressed="false">Sled</button>
-            <button type="button" data-style="box" aria-pressed="false">Box</button>
-            <button type="button" data-style="parafoil" aria-pressed="false">Parafoil</button>
-            <button type="button" data-style="sport" aria-pressed="false">Sport (2-line)</button>
-          </div>
-          <div class="style-info" data-style-info aria-live="polite"></div>
-          <p class="note">Starting out? Try a nylon delta, Eddy or sled. <cite class="src">AKA</cite> If you only own one kite, make it a delta or a diamond. <cite class="src">WindUp</cite> Fighter kites are the hardest to fly. <cite class="src">AKA</cite></p>
-          <h3>More styles</h3>
-          <div class="cards">
-            <figure><img src="/assets/card-rokkaku.jpg" alt="Illustration of a six-sided rokkaku kite with a red circle" loading="lazy" width="400" height="300" /><figcaption><b>Rokkaku</b> means "six corners": a 4–7 ft Japanese fighter kite with a four-leg bridle. <cite class="src">AKA</cite> Its large surface also makes it a good platform for kite aerial photography. <cite class="src">Into The Wind</cite></figcaption></figure>
-            <figure><img src="/assets/card-edo.jpg" alt="Illustration of a rectangular Japanese Edo kite painted with a warrior face" loading="lazy" width="400" height="300" /><figcaption><b>Edo</b>: a bowed bamboo frame holding a sheet of washi paper. <q>The slight curve of the frame gives the picture its lift.</q> Flat kites like this need tails. <cite class="src">Designboom · AKA</cite></figcaption></figure>
-            <figure><img src="/assets/card-delta-conyne.jpg" alt="Illustration of a delta conyne kite: a triangular box cell with delta wings" loading="lazy" width="400" height="300" /><figcaption><b>Delta conyne</b>: a box kite with delta wings. It <q>combine[s] the stability of the box design with lots of extra lifting power</q> from the wings. <cite class="src">My Best Kite</cite></figcaption></figure>
-            <figure><img src="/assets/card-giant.jpg" alt="Illustration of a giant inflatable whale kite hanging from a lifter kite over a beach crowd" loading="lazy" width="400" height="300" /><figcaption><b>Giants and inflatables</b>: Mega-kites cover about 900 m² and are anchored by <q>a dump truck with a load of bricks</q>. Inflatables can't hold a line angle on their own, so they hang from a lifter kite. Japan's Sagami Shindo needs a team of 80–100 people and at least 22 mph of wind. <cite class="src">My Best Kite</cite></figcaption></figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3 -->
-      <section class="chapter" data-chapter="wind" data-title="Read the wind" id="wind">
-        <div class="card">
-          <p class="eyebrow">Chapter 3</p>
-          <h2>Read the wind</h2>
-          <p>Sources differ on the ideal range. Most kites fly in 4–15 mph <cite class="src">AKA</cite>. Other guides say 5–15 <cite class="src">Ranger Rick</cite>, 8–15 <cite class="src">AKA web</cite>, 8–18 <cite class="src">WindUp</cite>, or 5–25 for most kites <cite class="src">Prof. Kite</cite>.</p>
-          <label class="slider">
-            <span>Wind speed: <output data-wind-out>10 mph</output></span>
-            <input type="range" min="0" max="35" step="1" value="10" data-wind />
-          </label>
-          <div class="beaufort" data-beaufort aria-live="polite"></div>
-          <h3>Find the wind's direction</h3>
-          <ul class="facts">
-            <li>Watch flags, banners, weather vanes, smoke, streamers and other kites. Or drop a few blades of grass.</li>
-            <li>Turn your face until the wind sounds the same in both ears.</li>
-            <li>Wind is named for where it comes <em>from</em>. <cite class="src">AKA</cite></li>
-          </ul>
-          <blockquote>"If the wind's in your face, you're in the wrong place!" — Archie Stewart <cite class="src">AKA</cite></blockquote>
-          <p class="note">A flag standing straight out means <q>you're in the zone</q> <cite class="src">WindUp</cite>, but for beginners it can also mean strong wind <cite class="src">Ranger Rick</cite>. A bright, still afternoon is the hardest kite day. A slightly grey, breezy day is better. <cite class="src">WindUp</cite></p>
-        </div>
-      </section>
-
-      <!-- 4 -->
-      <section class="chapter" data-chapter="spot" data-title="Pick your spot" id="spot">
-        <div class="card">
-          <p class="eyebrow">Chapter 4</p>
-          <h2>Pick your spot</h2>
-          <p>Fly in large open fields, parks, hilltops and beaches. <q>The more room you have, the more line you can let out.</q> <cite class="src">AKA</cite></p>
-          <p><strong>Tap spot A, B, C or D on the field</strong> to see what happens there.</p>
-          <div class="info" data-spot-info aria-live="polite">Wind blows from the tree line toward the road.</div>
-          <h3>Safety rules</h3>
-          <ul class="facts">
-            <li><b>Never fly near power lines.</b> If a kite tangles in one, leave it there and call your electric company. Never use metal wire as line. <cite class="src">AKA</cite></li>
-            <li>Never fly in stormy weather or when a storm is coming. Wet lines conduct electricity. <cite class="src">AKA · WindUp</cite></li>
-            <li>Stay away from cars and roads. Never fly over people. Never leave a kite unattended. <cite class="src">AKA</cite></li>
-            <li>US FAA rules: stay below 500 ft and more than 5 miles from any airport. <cite class="src">AKA web</cite></li>
-            <li>Stay at least 20 ft from other fliers. Keep your line shorter than the distance to the nearest obstacle. <cite class="src">AKA</cite></li>
-            <li><q>Avoid trees (they eat kites!)</q> Trees, hills and buildings make turbulence up to seven times their height downwind. <cite class="src">AKA</cite></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 5 -->
-      <section class="chapter" data-chapter="setup" data-title="Set up" id="setup">
-        <div class="card">
-          <p class="eyebrow">Chapter 5</p>
-          <h2>Set up on the ground</h2>
-          <ol class="steps">
-            <li><b>Put it together at home first.</b> <q>Bridles on the front, sticks on the back and tails at the bottom.</q> <cite class="src">AKA</cite></li>
-            <li><b>Tie on the line.</b> Make an overhand loop in the end of the line, then fix it to the bridle with a lark's head knot so it comes off easily. <cite class="src">AKA</cite></li>
-            <li><b>Add a tail if the kite needs one.</b> Start at about 7× the kite's length. A tail adds drag, not weight. Strips of plastic bag work fine. <cite class="src">AKA</cite></li>
-            <li><b>Check the balance.</b> Hang the kite from the bridle point: the nose should sit slightly up. Flex the frame to check both sides match. <cite class="src">AKA</cite></li>
-            <li><b>Stand with your back to the wind.</b></li>
-          </ol>
-          <div class="info" data-part-info aria-live="polite"><strong>Tap a label</strong> on the kite to learn about it.</div>
-          <h3>Your kit</h3>
-          <ul class="facts">
-            <li><b>Line:</b> braided polyester (Dacron) is best, in the smallest diameter that's strong enough. Lines come in 20, 30, 50 and 80 lb strengths. Every knot cuts strength by 15–50%. Skip monofilament fishing line. <cite class="src">AKA</cite></li>
-            <li><b>Reel or winder:</b> the more line it takes up per turn, the faster you can work. Always unwind from the same side you wound on, or you'll double the twists. <cite class="src">AKA</cite></li>
-            <li><b>You:</b> gloves stop line burns. Sunburn is the most common kite injury, so bring a hat, sunglasses and sunscreen. <cite class="src">AKA</cite></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 6 -->
-      <section class="chapter" data-chapter="launch" data-title="Launch" id="launch">
-        <div class="card">
-          <p class="eyebrow">Chapter 6</p>
-          <h2>Launch: no running required</h2>
-          <p><b>Running is a myth.</b> Runners trip and crash, and the kite falls as soon as they stop. <q>Since airplanes take off into the wind, your kite should too.</q> <cite class="src">AKA</cite></p>
-          <div class="chips" role="group" aria-label="Launch method">
-            <button type="button" data-launch="hand" aria-pressed="true">From the hand</button>
-            <button type="button" data-launch="long" aria-pressed="false">Long-line</button>
-            <button type="button" data-launch="solo" aria-pressed="false">Solo</button>
-            <button type="button" data-launch="strong" aria-pressed="false">Strong wind</button>
-            <button type="button" data-launch="dual" aria-pressed="false">Dual-line</button>
-          </div>
-          <div data-method="hand">
-            <h3>From the hand (moderate wind)</h3>
-            <ol class="steps"><li>Stand with your back to the wind and hold the kite up by the bridle point.</li><li>Let it drift away a little as you let line out steadily.</li><li>Pull in as it points up, so it climbs. Repeat.</li><li>If it doesn't climb, take one or two steps backward while pulling steadily.</li></ol>
-            <p class="src-line"><cite class="src">AKA · AKA web · Prof. Kite</cite></p>
-          </div>
-          <div data-method="long" hidden>
-            <h3>Long-line launch (light wind)</h3>
-            <ol class="steps"><li>Let out 100–200 ft of line. <cite class="src">AKA</cite> Other guides use 50–100 ft. <cite class="src">Ranger Rick · AKA web</cite></li><li>A helper holds the kite up, facing you and the wind. The helper stands behind it and should know <q>which end is up</q>.</li><li>On your signal the helper lets go and <b>never throws</b> it.</li><li>Stand still and pull the line in quickly, hand over hand. The kite climbs up into the stronger wind above.</li></ol>
-          </div>
-          <div data-method="solo" hidden>
-            <h3>Solo launch</h3>
-            <ol class="steps"><li>Prop the kite nose-up against a bush, post, wall, rock or bag.</li><li>Walk out about 50 ft, letting out line.</li><li>Wait for a gust, then pull firmly while walking backward.</li></ol>
-            <p class="src-line"><cite class="src">AKA web · Ranger Rick</cite></p>
-          </div>
-          <div data-method="strong" hidden>
-            <h3>Strong-wind launch</h3>
-            <ol class="steps"><li>Launch from the hand. Wear gloves, and anchor big kites.</li><li>Watch for the kite being overpowered as it climbs: spinning, looping, diving.</li><li>Fix it with a longer tail, and move the tow point toward the top ¼" at a time.</li></ol>
-            <p class="src-line"><cite class="src">AKA</cite></p>
-          </div>
-          <div data-method="dual" hidden>
-            <h3>Dual-line launch</h3>
-            <ol class="steps"><li>Lay out the kite and lines completely. Check the connectors and bridles.</li><li>Use at least 60–100 ft of line, and make both lines exactly the same length.</li><li>Check behind you, then step backward with both handles pulled to your sides.</li></ol>
-            <p class="src-line"><cite class="src">AKA web · Prof. Kite · Kite Guys</cite></p>
-          </div>
-          <div class="status" data-status aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- 7 -->
-      <section class="chapter" data-chapter="climb" data-title="Climb" id="climb">
-        <div class="card">
-          <p class="eyebrow">Chapter 7</p>
-          <h2>Climb and stay up</h2>
-          <p>Letting line out makes the kite go <b>lower and farther</b>. Taking line in brings it <b>higher and closer</b>. <cite class="src">AKA</cite> Try it:</p>
-          <div class="pad-inline">
-            <button type="button" class="hold" data-hold="out">Let out</button>
-            <button type="button" class="hold" data-hold="in">Take in</button>
-            <button type="button" class="hold" data-hold="pump">Pump</button>
-          </div>
-          <dl class="readouts">
-            <div><dt>Altitude</dt><dd data-readout="alt">–</dd></div>
-            <div><dt>Line out</dt><dd data-readout="line">–</dd></div>
-            <div><dt>Wind at kite</dt><dd data-readout="wind">–</dd></div>
-          </dl>
-          <ul class="facts">
-            <li><b>Pull-ups:</b> long pulls alternated with letting line out. Let out more than you take in each time.</li>
-            <li><b>Pumping:</b> <q>a series of sharp pulls separated by short periods of little or no line movement.</q> Bigger kites need longer pulls. It works best when surface wind is weak.</li>
-            <li>The wind is stronger and smoother higher up, so get the kite above the slow, bumpy air near the ground.</li>
-            <li>If the kite falls or glides toward you, pull in, hand over hand if it keeps falling.</li>
-          </ul>
-          <blockquote>"The highest kite is not the best kite." <cite class="src">AKA</cite></blockquote>
-        </div>
-      </section>
-
-      <!-- 8 -->
-      <section class="chapter" data-chapter="winds" data-title="Every wind" id="winds">
-        <div class="card wide">
-          <p class="eyebrow">Chapter 8</p>
-          <h2>Fly in every kind of wind</h2>
-          <div class="chips" role="group" aria-label="Wind pattern">
-            <button type="button" data-pattern="calm" aria-pressed="false">Calm</button>
-            <button type="button" data-pattern="light" aria-pressed="true">Light</button>
-            <button type="button" data-pattern="gentle" aria-pressed="false">Gentle</button>
-            <button type="button" data-pattern="moderate" aria-pressed="false">Moderate</button>
-            <button type="button" data-pattern="strong" aria-pressed="false">Strong</button>
-            <button type="button" data-pattern="gusty" aria-pressed="false">Gusty</button>
-            <button type="button" data-pattern="turbulent" aria-pressed="false">Turbulent</button>
-            <button type="button" data-pattern="shifting" aria-pressed="false">Shifting</button>
-          </div>
-          <div class="pattern-info" data-pattern-info aria-live="polite"></div>
-          <div class="status" data-status aria-live="polite"></div>
-          <div class="two-col">
-            <div>
-              <h3>Tune the kite: heavy wind</h3>
-              <ul class="facts"><li>Longer tails</li><li>More bow, flex or dihedral</li><li>A smaller or vented sail</li><li>Bridle (tow point) set higher</li></ul>
-            </div>
-            <div>
-              <h3>Tune the kite: light wind</h3>
-              <ul class="facts"><li>No tail</li><li>A light frame</li><li>Less dihedral, a large sail</li><li>Bridle (tow point) set lower</li></ul>
-            </div>
-          </div>
-          <p class="note">Move the tow point ¼" <cite class="src">AKA</cite> to ½" <cite class="src">AKA web</cite> at a time. <q>Changes in wind speed are worse than changes in direction.</q> Beaches and lakes have smoother wind. Dawn and dusk winds are light and variable. <cite class="src">AKA · AKA web</cite></p>
-        </div>
-      </section>
-
-      <!-- 9 -->
-      <section class="chapter" data-chapter="steer" data-title="Steer" id="steer">
-        <div class="card">
-          <p class="eyebrow">Chapter 9</p>
-          <h2>Steer a dual-line kite</h2>
-          <p><q>Pull your right hand back and the right side of the kite tilts toward you, catches more wind, and turns right.</q> Hold one hand back and it loops until you even your hands out. <cite class="src">Kite Guys</cite></p>
-          <p>The coloured dome is the <b>wind window</b>. The <b>power zone</b>, straight in front of you near the ground, gives maximum speed and pull. At the <b>edges</b> (far left, far right and overhead) the kite slows down, loses power and almost hovers.</p>
-          <div class="chips" role="group" aria-label="Manoeuvre">
-            <button type="button" data-maneuver="turn">Turn</button>
-            <button type="button" data-maneuver="loop">Loop</button>
-            <button type="button" data-maneuver="eight">Figure-8</button>
-            <button type="button" data-maneuver="land">Land at the edge</button>
-          </div>
-          <div class="pad-inline">
-            <button type="button" class="hold" data-hold="left">◀ Left hand back</button>
-            <button type="button" class="hold" data-hold="right">Right hand back ▶</button>
-          </div>
-          <dl class="readouts">
-            <div><dt>Zone</dt><dd data-readout="zone">–</dd></div>
-            <div><dt>Line twists</dt><dd data-readout="twists">0</dd></div>
-          </dl>
-          <div class="status" data-status aria-live="polite"></div>
-          <ul class="facts">
-            <li><q>Small flicks of the wrist. Hands close to the chest. Let the kite respond before you ask it for more.</q></li>
-            <li>Before every flight, lay both lines out and confirm they're exactly the same length. A stretched line makes the kite pull to one side. Spectra or Dyneema lines don't stretch. <cite class="src">Kite Guys</cite></li>
-            <li>Uneven lines make the kite spin toward the shorter line. Fly loops instead of spinning circles, and keep the kite downwind while you learn. <cite class="src">AKA web</cite></li>
-            <li>To land, steer to the far left or right edge until the kite runs out of power, then walk toward it and let it settle. <cite class="src">Kite Guys</cite></li>
-            <li>Stay away from spectators, and never fly in crowded areas. <cite class="src">AKA web</cite> Tricks like axels, fades and yo-yos come later. <q>Give it one afternoon.</q></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 10 -->
-      <section class="chapter" data-chapter="crash" data-title="Crashes" id="crash">
-        <div class="card wide">
-          <p class="eyebrow">Chapter 10</p>
-          <h2>Why kites crash, and how not to</h2>
-          <p>Pick a cause to replay it:</p>
-          <div class="chips" role="group" aria-label="Crash cause">
-            <button type="button" data-crash="too-little-wind">Too little wind</button>
-            <button type="button" data-crash="too-much-wind">Too much wind</button>
-            <button type="button" data-crash="lull">Lull after a gust</button>
-            <button type="button" data-crash="line-snapped">Gust snaps line</button>
-            <button type="button" data-crash="turbulence">Turbulence</button>
-            <button type="button" data-crash="oversteer">Oversteer</button>
-            <button type="button" data-crash="power-zone">Power-zone dive</button>
-            <button type="button" data-crash="unequal">Uneven lines</button>
-            <button type="button" data-crash="tree">Tree</button>
-            <button type="button" data-crash="power-line">Power line</button>
-          </div>
-          <div class="info crash-info" data-crash-info aria-live="polite">Choose a crash above.</div>
-          <div class="two-col">
-            <div>
-              <h3>Won't rise?</h3>
-              <ul class="facts"><li>Too little wind: <q>Eat lunch then try again.</q></li><li>The wind has shifted direction.</li><li>Something is blocking the wind, maybe your own body. Use a long-line launch.</li><li>The bridle point is too low: move it higher.</li><li>The kite isn't symmetric.</li><li>Too much tail drag, or line that's too heavy.</li></ul>
-              <p class="src-line"><cite class="src">AKA</cite></p>
-            </div>
-            <div>
-              <h3>Misbehaving?</h3>
-              <ul class="facts"><li>Sinks tail first: too little wind. Comes down head first or spins: too much. <cite class="src">AKA web</cite></li><li>Swings side to side: bow it more and/or add a longer tail. <cite class="src">AKA</cite></li><li>Fixes you can make in the field: move the tow point, change the bow, add or remove tails or drogues. <cite class="src">AKA web</cite></li></ul>
-            </div>
-          </div>
-          <blockquote>"It's not necessarily 'crash n burn', but more 'crash and learn'!" One guide suggests flying in light wind on purpose to <q>learn finesse in your kite control</q>, crashing as you learn to anticipate. <cite class="src">Crashing to progress</cite></blockquote>
-        </div>
-      </section>
-
-      <!-- 11 -->
-      <section class="chapter" data-chapter="tangles" data-title="Tangles & knots" id="tangles">
-        <div class="card wide">
-          <p class="eyebrow">Chapter 11</p>
-          <h2>Tangles and knots</h2>
-          <p><q>Tangles happen… It's inevitable.</q> <cite class="src">Kites In The Sky</cite></p>
-          <div class="two-col">
-            <div>
-              <h3>Prevent</h3>
-              <ul class="facts">
-                <li>Fly in open areas, in moderate steady winds of 5–15 mph.</li>
-                <li>Use good line and a good winder. Keep spare line wound up, not trailing. Wind it evenly and not too tightly. <cite class="src">Kites In The Sky</cite></li>
-                <li><q>Never, not ever, put a pile of string on the ground.</q> If you do, re-pile it from the kite end and wind from the top. <cite class="src">Kite Plan Base</cite></li>
-                <li><q>Twists are tangles waiting to happen.</q> Wind the line through a carabiner to strip them out. Use a figure-8 wind on card winders. On ring winders, switch hands every few turns. <cite class="src">Kite Plan Base</cite></li>
-                <li>Crossed lines with another flier? Don't yank. Walk toward each other and the wrap slides down to your hands. <cite class="src">AKA web</cite></li>
-              </ul>
-            </div>
-            <div>
-              <h3>Untangle</h3>
-              <ol class="steps">
-                <li>Keep knots loose. Tight knots get harder.</li>
-                <li>Pull gently, never yank. Keep pulling loops away from each other.</li>
-                <li>For tight spots use needle-nose pliers, a blunt needle, a comb, or a skewer. Insert it, wiggle, and pull one strand.</li>
-                <li>Team up: one person holds the knot open while another works it.</li>
-                <li>Last resort: cut out the tangle and repair the line.</li>
-              </ol>
-              <p class="src-line">Carry a hip bag with scissors, tape and spare line. <q>Be someone's hero!</q> <cite class="src">Kites In The Sky</cite></p>
-            </div>
-          </div>
-          <h3>Knots worth knowing</h3>
-          <dl class="knots">
-            <div><dt>Lark's head</dt><dd><q>Most widely used knot in kiting today.</q> The standard way to connect line to kite.</dd></div>
-            <div><dt>Overhand loop</dt><dd>A loop in the end of the flying line, for a lark's head to grip.</dd></div>
-            <div><dt>Knotted loop</dt><dd><q>Easiest way of joining lines to kites.</q></dd></div>
-            <div><dt>Prusik</dt><dd>The neat, adjustable part of a bridle. Not a double lark's head.</dd></div>
-            <div><dt>Butterfly loop</dt><dd>A loop in the middle of a line, for line laundry or anchoring. Unties easily even after heavy load.</dd></div>
-            <div><dt>Double fisherman's</dt><dd><q>THE knot to use to tie two pieces of Spectra together.</q></dd></div>
-          </dl>
-          <p class="note">Anchor through a strap or carabiner. <q>Never tie off to a static object with the flying line. It will chafe and weaken.</q> <cite class="src">Kite Plan Base</cite></p>
-        </div>
-      </section>
-
-      <!-- 12 -->
-      <section class="chapter" data-chapter="land" data-title="Land" id="land">
-        <div class="card">
-          <p class="eyebrow">Chapter 12</p>
-          <h2>Land and pack up</h2>
-          <p>How you bring a kite down depends on how hard the line is pulling. <cite class="src">AKA</cite></p>
-          <ul class="facts">
-            <li><b>No tension:</b> pull in fast enough to keep the line tight. If it's falling fast, drop the winder and go hand over hand.</li>
-            <li><b>Light:</b> just pull in smoothly.</li>
-            <li><b>Moderate:</b> reeling in adds 1–3 mph of wind. Pull too fast and the kite overflies: it goes overhead and upwind, then dives. Give it slack.</li>
-            <li><b>Strong:</b> walk toward the kite while reeling in. When you run out of room, walk back upwind towing it, and repeat.</li>
-            <li><b>Overpowered:</b> wait for a dive near the ground, then release lots of slack so it floats down.</li>
-            <li><b>Extreme:</b> wrap the line around an anchor and walk out along it, pulling it down hand over hand.</li>
-          </ul>
-          <button type="button" class="btn" data-land>Bring it in</button>
-          <div class="status" data-status aria-live="polite"></div>
-          <ul class="facts">
-            <li>Don't wind line onto the spool under tension; it can crush the winder. Pile it loosely and spool it later.</li>
-            <li>Kite in a tree? Release the tension, disconnect the line, and remove them separately. <b>Do not climb the tree.</b></li>
-          </ul>
-          <blockquote>"Never be a danger to yourself or others. Slow down, take it easy, and enjoy!" <cite class="src">Prof. Kite</cite></blockquote>
-        </div>
-      </section>
-
-      <!-- 13 -->
-      <section class="sim" data-chapter="sim" data-title="Simulator" id="simulator" aria-label="Kite flight simulator">
-        <details class="sim-panel" open>
-          <summary><h2>Flight simulator</h2><span class="sim-toggle" aria-hidden="true"></span></summary>
-          <p class="sim-help" data-sim-help></p>
-          <div class="sim-grid">
-            <label>Kite <select data-cfg="kite"></select></label>
-            <label>Wind <select data-cfg="pattern"></select></label>
-            <label>Wind speed <output data-cfg-out="mean"></output><input type="range" min="0" max="35" step="1" data-cfg="mean" /></label>
-            <label>Line length <output data-cfg-out="lineLength"></output><input type="range" min="20" max="200" step="5" data-cfg="lineLength" /></label>
-            <label data-single>Tail <output data-cfg-out="tail"></output><input type="range" min="0" max="7" step="1" data-cfg="tail" /></label>
-            <label data-single>Tow point <output data-cfg-out="tow"></output><input type="range" min="-1" max="1" step="0.5" data-cfg="tow" /></label>
-            <label class="check"><input type="checkbox" data-cfg="nearTrees" /> Stand close behind the trees</label>
-            <label class="check" data-dual><input type="checkbox" data-cfg="unequal" /> Uneven lines</label>
-          </div>
-        </details>
-        <div class="hud" aria-live="off">
-          <div><span>Wind</span><b data-hud="wind">–</b><small data-hud="force"></small></div>
-          <div><span>Altitude</span><b data-hud="alt">–</b></div>
-          <div><span>Line</span><b data-hud="line">–</b></div>
-          <div class="tension"><span>Tension</span><i><em data-hud="tension"></em></i></div>
-          <div data-dual><span>Zone</span><b data-hud="zone">–</b></div>
-          <div data-dual><span>Twists</span><b data-hud="twists">0</b></div>
-          <p class="warn" data-hud="warn"></p>
-        </div>
-        <div class="pad">
-          <button type="button" class="btn primary" data-sim="launch">Launch from the hand</button>
-          <button type="button" class="btn" data-sim="long" data-single>Long-line launch</button>
-          <div class="holds" data-single>
-            <button type="button" class="hold" data-hold="out" aria-keyshortcuts="ArrowDown S">Let out <kbd>↓</kbd></button>
-            <button type="button" class="hold" data-hold="in" aria-keyshortcuts="ArrowUp W">Take in <kbd>↑</kbd></button>
-            <button type="button" class="hold" data-hold="pump" aria-keyshortcuts="Space">Pump <kbd>Space</kbd></button>
-          </div>
-          <div class="holds" data-dual>
-            <button type="button" class="hold big" data-hold="left" aria-keyshortcuts="ArrowLeft A">◀ Left <kbd>←</kbd></button>
-            <button type="button" class="hold big" data-hold="right" aria-keyshortcuts="ArrowRight D">Right ▶ <kbd>→</kbd></button>
-          </div>
-        </div>
-        <div class="crash-card" data-crash-card hidden role="alertdialog" aria-labelledby="crash-title">
-          <h3 id="crash-title" data-crash="title"></h3>
-          <p data-crash="what"></p>
-          <p class="fix" data-crash="fix"></p>
-          <p class="src-line"><cite class="src" data-crash="src"></cite></p>
-          <button type="button" class="btn primary" data-sim="relaunch">Try again</button>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p class="sign">"Fly a kite. Just for the health of it." <cite class="src">Kite Guys</cite> · "See you in the sky!" <cite class="src">Prof. Kite</cite></p>
-      <h2>Sources</h2>
-      <p>Every fact here comes from these sources, collected in a Gemini Notebook. Where they disagree, the page shows both.</p>
-      <ul class="sources" data-sources></ul>
-      <p class="small">Sky, sail graphics, illustrations and wind ambience were generated with AI for this guide. The simulator is a simplified teaching model, not an aerodynamic one.</p>
-    </footer>
-
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/home.js"></script>
   </body>
 </html>

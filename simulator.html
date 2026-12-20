@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Whirleebird — Kite flight simulator</title>
+    <meta name="description" content="An interactive 3D field guide to flying kites: reading the wind, launching, steering, staying up in every kind of wind, and why kites crash." />
+    <meta property="og:title" content="Whirleebird — Learn to fly a kite" />
+    <meta property="og:description" content="Interactive 3D guide and flight simulator for single- and dual-line kites." />
+    <meta property="og:image" content="/assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="labels"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Whirleebird home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 27 13 16 24 5 13Z" fill="#ff7a59" /><path d="M16 2v22M5 13h22" stroke="#26303b" stroke-width="1.6" fill="none" /><path d="M16 24c-2 2 2 3 0 5" stroke="#26303b" stroke-width="1.4" fill="none" /></svg>
+        Whirleebird
+      </a>
+      <nav aria-label="Pages" style="display:flex;gap:8px">
+        <a class="to-sim" href="/">Guide</a>
+        <a class="to-sim" href="/classic.html">Classic version</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="sim" data-chapter="sim" data-title="Simulator" id="simulator" aria-label="Kite flight simulator">
+        <details class="sim-panel" open>
+          <summary><h2>Flight simulator</h2><span class="sim-toggle" aria-hidden="true"></span></summary>
+          <p class="sim-help" data-sim-help></p>
+          <div class="sim-grid">
+            <label>Kite <select data-cfg="kite"></select></label>
+            <label>Wind <select data-cfg="pattern"></select></label>
+            <label>Wind speed <output data-cfg-out="mean"></output><input type="range" min="0" max="35" step="1" data-cfg="mean" /></label>
+            <label>Line length <output data-cfg-out="lineLength"></output><input type="range" min="20" max="200" step="5" data-cfg="lineLength" /></label>
+            <label data-single>Tail <output data-cfg-out="tail"></output><input type="range" min="0" max="7" step="1" data-cfg="tail" /></label>
+            <label data-single>Tow point <output data-cfg-out="tow"></output><input type="range" min="-1" max="1" step="0.5" data-cfg="tow" /></label>
+            <label class="check"><input type="checkbox" data-cfg="nearTrees" /> Stand close behind the trees</label>
+            <label class="check" data-dual><input type="checkbox" data-cfg="unequal" /> Uneven lines</label>
+          </div>
+        </details>
+        <div class="hud" aria-live="off">
+          <div><span>Wind</span><b data-hud="wind">–</b><small data-hud="force"></small></div>
+          <div><span>Altitude</span><b data-hud="alt">–</b></div>
+          <div><span>Line</span><b data-hud="line">–</b></div>
+          <div class="tension"><span>Tension</span><i><em data-hud="tension"></em></i></div>
+          <div data-dual><span>Zone</span><b data-hud="zone">–</b></div>
+          <div data-dual><span>Twists</span><b data-hud="twists">0</b></div>
+          <p class="warn" data-hud="warn"></p>
+        </div>
+        <div class="pad">
+          <button type="button" class="btn primary" data-sim="launch">Launch from the hand</button>
+          <button type="button" class="btn" data-sim="long" data-single>Long-line launch</button>
+          <div class="holds" data-single>
+            <button type="button" class="hold" data-hold="out" aria-keyshortcuts="ArrowDown S">Let out <kbd>↓</kbd></button>
+            <button type="button" class="hold" data-hold="in" aria-keyshortcuts="ArrowUp W">Take in <kbd>↑</kbd></button>
+            <button type="button" class="hold" data-hold="pump" aria-keyshortcuts="Space">Pump <kbd>Space</kbd></button>
+          </div>
+          <div class="holds" data-dual>
+            <button type="button" class="hold big" data-hold="left" aria-keyshortcuts="ArrowLeft A">◀ Left <kbd>←</kbd></button>
+            <button type="button" class="hold big" data-hold="right" aria-keyshortcuts="ArrowRight D">Right ▶ <kbd>→</kbd></button>
+          </div>
+        </div>
+        <div class="crash-card" data-crash-card hidden role="alertdialog" aria-labelledby="crash-title">
+          <h3 id="crash-title" data-crash="title"></h3>
+          <p data-crash="what"></p>
+          <p class="fix" data-crash="fix"></p>
+          <p class="src-line"><cite class="src" data-crash="src"></cite></p>
+          <button type="button" class="btn primary" data-sim="relaunch">Try again</button>
+        </div>
+      </section>
+    </main>
+    <p class="sim-nowebgl">The simulator needs WebGL. <a href="/">Back to the guide</a></p>
+    <style>.sim-nowebgl{display:none;padding:96px 24px}.no-webgl .sim-nowebgl,.no-js .sim-nowebgl{display:block}</style>
+
+    <script type="module" src="/src/simPage.js"></script>
+  </body>
+</html>

@@ -45,3 +45,5 @@ playwright/.cache/
 docs/superpowers/
 # fallow analysis cache
 .fallow/
+.vercel
+.env*
