@@ -17,14 +17,14 @@
     <div class="page" id="page">
       <header class="head">
         <a class="brand" href="#hero" aria-label="Whirleebird, back to the start">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 27 13 16 24 5 13Z" fill="#e76f51" /><path d="M16 2v22M5 13h22" stroke="#264653" stroke-width="1.4" fill="none" /><path d="M16 24c-2 2 2 3 0 5" stroke="#264653" stroke-width="1.2" fill="none" /></svg>
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 2 27 13 16 24 5 13Z" fill="#e76f51" /><path d="M16 2v22M5 13h22" stroke="#264653" stroke-width="1.4" fill="none" /><path d="M16 24c-2 2 2 3 0 5" stroke="#264653" stroke-width="1.2" fill="none" /></svg>
           <span>
             <span class="kicker label">A field guide to flying kites</span>
             <span class="title">Whirleebird</span>
           </span>
         </a>
         <div class="head-right">
-          <p class="head-note">Thirteen quiet chapters, one kite.</p>
+          <p class="head-note">Twelve quiet chapters, one kite.</p>
           <nav class="links label" aria-label="Other pages">
             <a href="/simulator.html">Simulator</a>
             <a href="/classic.html">Classic<span class="wide"> version</span></a>
@@ -86,7 +86,7 @@
           <div class="spots" role="radiogroup" aria-label="Where to stand" id="spots"></div>
         </div>
         <div class="fallback">
-          <svg viewBox="0 0 200 260" role="img" aria-label="A diamond kite with a tail">
+          <svg viewBox="0 0 200 260" width="200" height="260" role="img" aria-label="A diamond kite with a tail">
             <path d="M100 14 168 96 100 190 32 96Z" fill="#e76f51" />
             <path d="M100 14 32 96 100 190Z" fill="#264653" opacity=".16" />
             <path d="M100 14v176M32 96h136" stroke="#264653" stroke-width="1.6" fill="none" />
@@ -110,7 +110,7 @@
         </header>
         <div class="sheet-body" id="sheetBody"><div class="pg" id="sheetPage"></div></div>
         <footer>
-          <a class="label" id="sheetClassic" href="/classic.html">More in the classic guide →</a>
+          <a class="label" id="sheetClassic" href="/classic.html">Classic guide →</a>
           <div class="pager" id="pager">
             <button type="button" class="ctl small" id="pgPrev" aria-label="Previous page of details">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
@@ -125,7 +125,7 @@
 
       <footer class="foot">
         <p class="label">Every fact comes from a named source</p>
-        <div class="keys label"><span><kbd>←</kbd><kbd>→</kbd>chapter</span><span><kbd>Home</kbd><kbd>End</kbd>first, last</span><span><kbd>P</kbd>auto-play</span><span><kbd>Esc</kbd>close details</span></div>
+        <div class="keys label"><span><kbd>←</kbd><kbd>→</kbd>chapter</span><span><kbd>Home</kbd><kbd>End</kbd>first, last</span><span><kbd>P</kbd>auto-play</span><span id="escKey"><kbd>Esc</kbd>close details</span></div>
       </footer>
     </div>
     <p class="sr-only" aria-live="polite" id="live"></p>
