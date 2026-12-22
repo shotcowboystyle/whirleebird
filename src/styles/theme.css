@@ -1,0 +1,57 @@
+/* Design tokens. Each page picks a theme with <html data-theme>: "paper" is the homepage, "meadow" the
+   classic guide and the simulator. Names shared by both themes have different values in each. */
+[data-theme='paper'] {
+  --paper: #f7f3ec;
+  --paper-2: #efe8dc;
+  --indigo: #264653;
+  --indigo-soft: #58717a;
+  --coral: #e76f51;
+  --hair: rgba(38, 70, 83, 0.16);
+  --text: #3b5963;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', P052, 'URW Palladio L', Georgia, serif;
+  --sans: 'Helvetica Neue', 'Avenir Next', 'Segoe UI', 'Nimbus Sans', Arial, sans-serif;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  color-scheme: light;
+}
+
+[data-theme='meadow'] {
+  --ink: #1f2a37;
+  --ink-soft: #4a5868;
+  --paper: rgba(255, 252, 245, 0.88);
+  --line: rgba(31, 42, 55, 0.12);
+  --coral: #ff6f4f;
+  --teal: #1f9a8c;
+  --sun: #f7c948;
+  --sky: #3d8fd6;
+  --good: #1f9a6a;
+  --warn: #e0731f;
+  --bad: #d23c3c;
+  --radius: 20px;
+  --display: 'Fraunces', Georgia, serif;
+  --ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+/* The same tokens as Tailwind utilities: bg-paper, text-indigo, font-display, ... */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-coral: var(--coral);
+  --color-hair: var(--hair);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-body: var(--text);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-display: var(--display);
+  --font-ui: var(--ui);
+}

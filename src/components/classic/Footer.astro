@@ -1,0 +1,18 @@
+<footer class="footer">
+  <p class="sign">"Fly a kite. Just for the health of it." <cite class="src">Kite Guys</cite> · "See you in the sky!" <cite class="src">Prof. Kite</cite></p>
+  <h2>Sources</h2>
+  <p>Every fact here comes from these sources, collected in a Gemini Notebook. Where they disagree, the page shows both.</p>
+  <ul class="sources" data-sources></ul>
+  <p class="small">Sky, sail graphics, illustrations and wind ambience were generated with AI for this guide. The simulator is a simplified teaching model, not an aerodynamic one.</p>
+</footer>
+
+<style is:global>
+  @layer components {
+    .footer { position: relative; z-index: 3; background: #1f2a37; color: #e9eef3; padding: 60px clamp(16px, 6vw, 80px) 80px; }
+    .footer .sign { font: 600 1.2rem var(--display); }
+    .footer cite.src { background: rgba(255, 255, 255, 0.12); color: #e9eef3; }
+    .sources { columns: 2 320px; font-size: 0.88rem; padding-left: 1.2em; }
+    .sources b { color: var(--sun); font-weight: 600; }
+    .small { font-size: 0.8rem; opacity: 0.75; }
+  }
+</style>

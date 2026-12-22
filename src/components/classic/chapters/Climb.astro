@@ -1,0 +1,25 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="climb" number={7} title="Climb">
+  <h2>Climb and stay up</h2>
+  <p>Letting line out makes the kite go <b>lower and farther</b>. Taking line in brings it <b>higher and closer</b>. <cite class="src">AKA</cite> Try it:</p>
+  <div class="pad-inline">
+    <button type="button" class="hold" data-hold="out">Let out</button>
+    <button type="button" class="hold" data-hold="in">Take in</button>
+    <button type="button" class="hold" data-hold="pump">Pump</button>
+  </div>
+  <dl class="readouts">
+    <div><dt>Altitude</dt><dd data-readout="alt">–</dd></div>
+    <div><dt>Line out</dt><dd data-readout="line">–</dd></div>
+    <div><dt>Wind at kite</dt><dd data-readout="wind">–</dd></div>
+  </dl>
+  <ul class="facts">
+    <li><b>Pull-ups:</b> long pulls alternated with letting line out. Let out more than you take in each time.</li>
+    <li><b>Pumping:</b> <q>a series of sharp pulls separated by short periods of little or no line movement.</q> Bigger kites need longer pulls. It works best when surface wind is weak.</li>
+    <li>The wind is stronger and smoother higher up, so get the kite above the slow, bumpy air near the ground.</li>
+    <li>If the kite falls or glides toward you, pull in, hand over hand if it keeps falling.</li>
+  </ul>
+  <blockquote>"The highest kite is not the best kite." <cite class="src">AKA</cite></blockquote>
+</Chapter>

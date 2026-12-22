@@ -1,0 +1,33 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="crash" number={10} title="Crashes" wide>
+  <h2>Why kites crash, and how not to</h2>
+  <p>Pick a cause to replay it:</p>
+  <div class="chips" role="group" aria-label="Crash cause">
+    <button type="button" data-crash="too-little-wind">Too little wind</button>
+    <button type="button" data-crash="too-much-wind">Too much wind</button>
+    <button type="button" data-crash="lull">Lull after a gust</button>
+    <button type="button" data-crash="line-snapped">Gust snaps line</button>
+    <button type="button" data-crash="turbulence">Turbulence</button>
+    <button type="button" data-crash="oversteer">Oversteer</button>
+    <button type="button" data-crash="power-zone">Power-zone dive</button>
+    <button type="button" data-crash="unequal">Uneven lines</button>
+    <button type="button" data-crash="tree">Tree</button>
+    <button type="button" data-crash="power-line">Power line</button>
+  </div>
+  <div class="info crash-info" data-crash-info aria-live="polite">Choose a crash above.</div>
+  <div class="two-col">
+    <div>
+      <h3>Won't rise?</h3>
+      <ul class="facts"><li>Too little wind: <q>Eat lunch then try again.</q></li><li>The wind has shifted direction.</li><li>Something is blocking the wind, maybe your own body. Use a long-line launch.</li><li>The bridle point is too low: move it higher.</li><li>The kite isn't symmetric.</li><li>Too much tail drag, or line that's too heavy.</li></ul>
+      <p class="src-line"><cite class="src">AKA</cite></p>
+    </div>
+    <div>
+      <h3>Misbehaving?</h3>
+      <ul class="facts"><li>Sinks tail first: too little wind. Comes down head first or spins: too much. <cite class="src">AKA web</cite></li><li>Swings side to side: bow it more and/or add a longer tail. <cite class="src">AKA</cite></li><li>Fixes you can make in the field: move the tow point, change the bow, add or remove tails or drogues. <cite class="src">AKA web</cite></li></ul>
+    </div>
+  </div>
+  <blockquote>"It's not necessarily 'crash n burn', but more 'crash and learn'!" One guide suggests flying in light wind on purpose to <q>learn finesse in your kite control</q>, crashing as you learn to anticipate. <cite class="src">Crashing to progress</cite></blockquote>
+</Chapter>

@@ -1,0 +1,30 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="winds" number={8} title="Every wind" wide>
+  <h2>Fly in every kind of wind</h2>
+  <div class="chips" role="group" aria-label="Wind pattern">
+    <button type="button" data-pattern="calm" aria-pressed="false">Calm</button>
+    <button type="button" data-pattern="light" aria-pressed="true">Light</button>
+    <button type="button" data-pattern="gentle" aria-pressed="false">Gentle</button>
+    <button type="button" data-pattern="moderate" aria-pressed="false">Moderate</button>
+    <button type="button" data-pattern="strong" aria-pressed="false">Strong</button>
+    <button type="button" data-pattern="gusty" aria-pressed="false">Gusty</button>
+    <button type="button" data-pattern="turbulent" aria-pressed="false">Turbulent</button>
+    <button type="button" data-pattern="shifting" aria-pressed="false">Shifting</button>
+  </div>
+  <div class="pattern-info" data-pattern-info aria-live="polite"></div>
+  <div class="status" data-status aria-live="polite"></div>
+  <div class="two-col">
+    <div>
+      <h3>Tune the kite: heavy wind</h3>
+      <ul class="facts"><li>Longer tails</li><li>More bow, flex or dihedral</li><li>A smaller or vented sail</li><li>Bridle (tow point) set higher</li></ul>
+    </div>
+    <div>
+      <h3>Tune the kite: light wind</h3>
+      <ul class="facts"><li>No tail</li><li>A light frame</li><li>Less dihedral, a large sail</li><li>Bridle (tow point) set lower</li></ul>
+    </div>
+  </div>
+  <p class="note">Move the tow point ¼" <cite class="src">AKA</cite> to ½" <cite class="src">AKA web</cite> at a time. <q>Changes in wind speed are worse than changes in direction.</q> Beaches and lakes have smoother wind. Dawn and dusk winds are light and variable. <cite class="src">AKA · AKA web</cite></p>
+</Chapter>

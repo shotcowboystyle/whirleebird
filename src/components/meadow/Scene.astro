@@ -1,0 +1,16 @@
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="labels"></div>
+
+<style is:global>
+  @layer components {
+    #scene, #labels { display: none; }
+    .js #scene { display: block; position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: 0; }
+    .js #labels { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    .label { pointer-events: auto; padding: 5px 11px; min-height: 0; font-size: 0.8rem; box-shadow: 0 4px 14px rgba(31, 42, 55, 0.2); }
+    .label:hover, .label.on { background: var(--ink); color: #fff; }
+    .label.spot { width: 40px; height: 40px; padding: 0; justify-content: center; font: 800 1.1rem var(--display); border: 3px solid var(--coral); }
+    .tag { font: 700 0.75rem var(--ui); background: rgba(255, 255, 255, 0.85); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .tag-warn { background: rgba(255, 140, 66, 0.92); color: #fff; }
+    .no-webgl #scene, .no-webgl #labels { display: none; }
+  }
+</style>

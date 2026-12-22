@@ -1,0 +1,30 @@
+---
+import '~/styles/base-home.css';
+import ChapterPanel from '~/components/home/ChapterPanel.astro';
+import DetailsSheet from '~/components/home/DetailsSheet.astro';
+import Footer from '~/components/home/Footer.astro';
+import Masthead from '~/components/home/Masthead.astro';
+import Rail from '~/components/home/Rail.astro';
+import Stage from '~/components/home/Stage.astro';
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout
+  title="Whirleebird — Learn to fly a kite"
+  description="An interactive field guide to flying kites, one chapter per screen: reading the wind, launching, steering, staying up in every kind of wind, and why kites crash."
+  theme="paper"
+>
+  <div class="page" id="page">
+    <Masthead />
+    <ChapterPanel />
+    <Stage />
+    <Rail />
+    <DetailsSheet />
+    <Footer />
+  </div>
+  <p class="sr-only" aria-live="polite" id="live"></p>
+</Layout>
+
+<script>
+  import '~/scripts/home';
+</script>

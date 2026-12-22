@@ -1,0 +1,33 @@
+---
+import '~/styles/base-meadow.css';
+import Scene from '~/components/meadow/Scene.astro';
+import TopBar from '~/components/meadow/TopBar.astro';
+import Simulator from '~/components/simulator/Simulator.astro';
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout title="Whirleebird — Kite flight simulator" theme="meadow">
+  <Scene />
+  <TopBar home="/">
+    <nav class="page-links" aria-label="Pages">
+      <a class="to-sim" href="/">Guide</a>
+      <a class="to-sim" href="/classic.html">Classic version</a>
+    </nav>
+  </TopBar>
+
+  <main>
+    <Simulator />
+  </main>
+  <p class="sim-nowebgl">The simulator needs WebGL. <a href="/">Back to the guide</a></p>
+</Layout>
+
+<style is:global>
+  @layer components {
+    .sim-nowebgl { display: none; padding: 96px 24px; }
+    :is(.no-webgl, .no-js) .sim-nowebgl { display: block; }
+  }
+</style>
+
+<script>
+  import '~/scripts/simulator';
+</script>

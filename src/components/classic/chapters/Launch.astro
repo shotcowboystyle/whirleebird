@@ -1,0 +1,40 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="launch" number={6} title="Launch">
+  <h2>Launch: no running required</h2>
+  <p><b>Running is a myth.</b> Runners trip and crash, and the kite falls as soon as they stop. <q>Since airplanes take off into the wind, your kite should too.</q> <cite class="src">AKA</cite></p>
+  <div class="chips" role="group" aria-label="Launch method">
+    <button type="button" data-launch="hand" aria-pressed="true">From the hand</button>
+    <button type="button" data-launch="long" aria-pressed="false">Long-line</button>
+    <button type="button" data-launch="solo" aria-pressed="false">Solo</button>
+    <button type="button" data-launch="strong" aria-pressed="false">Strong wind</button>
+    <button type="button" data-launch="dual" aria-pressed="false">Dual-line</button>
+  </div>
+  <div data-method="hand">
+    <h3>From the hand (moderate wind)</h3>
+    <ol class="steps"><li>Stand with your back to the wind and hold the kite up by the bridle point.</li><li>Let it drift away a little as you let line out steadily.</li><li>Pull in as it points up, so it climbs. Repeat.</li><li>If it doesn't climb, take one or two steps backward while pulling steadily.</li></ol>
+    <p class="src-line"><cite class="src">AKA · AKA web · Prof. Kite</cite></p>
+  </div>
+  <div data-method="long" hidden>
+    <h3>Long-line launch (light wind)</h3>
+    <ol class="steps"><li>Let out 100–200 ft of line. <cite class="src">AKA</cite> Other guides use 50–100 ft. <cite class="src">Ranger Rick · AKA web</cite></li><li>A helper holds the kite up, facing you and the wind. The helper stands behind it and should know <q>which end is up</q>.</li><li>On your signal the helper lets go and <b>never throws</b> it.</li><li>Stand still and pull the line in quickly, hand over hand. The kite climbs up into the stronger wind above.</li></ol>
+  </div>
+  <div data-method="solo" hidden>
+    <h3>Solo launch</h3>
+    <ol class="steps"><li>Prop the kite nose-up against a bush, post, wall, rock or bag.</li><li>Walk out about 50 ft, letting out line.</li><li>Wait for a gust, then pull firmly while walking backward.</li></ol>
+    <p class="src-line"><cite class="src">AKA web · Ranger Rick</cite></p>
+  </div>
+  <div data-method="strong" hidden>
+    <h3>Strong-wind launch</h3>
+    <ol class="steps"><li>Launch from the hand. Wear gloves, and anchor big kites.</li><li>Watch for the kite being overpowered as it climbs: spinning, looping, diving.</li><li>Fix it with a longer tail, and move the tow point toward the top ¼" at a time.</li></ol>
+    <p class="src-line"><cite class="src">AKA</cite></p>
+  </div>
+  <div data-method="dual" hidden>
+    <h3>Dual-line launch</h3>
+    <ol class="steps"><li>Lay out the kite and lines completely. Check the connectors and bridles.</li><li>Use at least 60–100 ft of line, and make both lines exactly the same length.</li><li>Check behind you, then step backward with both handles pulled to your sides.</li></ol>
+    <p class="src-line"><cite class="src">AKA web · Prof. Kite · Kite Guys</cite></p>
+  </div>
+  <div class="status" data-status aria-live="polite"></div>
+</Chapter>

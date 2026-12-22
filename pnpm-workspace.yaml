@@ -1,0 +1,8 @@
+# Not a workspace: pnpm reads build allowances and save settings from here.
+saveExact: true
+savePrefix: ''
+
+allowBuilds:
+  esbuild: true
+  lefthook: false # its installer writes git hooks; run `pnpm exec lefthook install` instead
+  sharp: false

@@ -1,0 +1,56 @@
+name: Release
+
+# Pending changesets on main: open/update the "Version Packages" PR.
+# That PR merged: tag the version and create a GitHub release.
+# Release published: run Lighthouse. There is no deploy step: no host is set up yet.
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    name: Version or tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push release branch, tags, GitHub releases
+      pull-requests: write # open the Version Packages PR
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      has-changesets: ${{ steps.changesets.outputs.has-changesets }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+
+      # Package is private: `changeset publish` only creates the git tag, no npm.
+      - name: Version PR or tag
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm exec changeset version
+          publish-script: pnpm exec changeset publish
+
+  lighthouse:
+    name: Lighthouse CI
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Audit with Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: './.config/lighthouserc.cjs'
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

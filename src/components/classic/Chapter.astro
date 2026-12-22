@@ -1,0 +1,65 @@
+---
+interface Props {
+  /** URL hash, and the key of this chapter in scripts/classic/story.ts. */
+  id: string;
+  number: number;
+  /** Name in the progress dots. */
+  title: string;
+  wide?: boolean;
+}
+
+const { id, number, title, wide } = Astro.props;
+---
+
+<section class="chapter" data-chapter={id} data-title={title} id={id}>
+  <div class:list={['card', { wide }]}>
+    <p class="eyebrow">Chapter {number}</p>
+    <slot />
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .chapter { min-height: 170vh; padding: 84px clamp(12px, 4vw, 64px) 30vh; }
+    .chapter .card { pointer-events: auto; }
+    .card { position: sticky; top: 84px; width: min(460px, 100%); max-height: calc(100vh - 110px); overflow: auto; overscroll-behavior: contain; background: var(--paper); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 12px 40px rgba(31, 42, 55, 0.14); }
+    .card.wide { width: min(620px, 100%); }
+    .hero { min-height: 140vh; }
+    .hero .card { background: rgba(255, 252, 245, 0.72); }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font: 700 0.72rem var(--ui); color: var(--coral); margin-bottom: 0.4em; }
+    .lead { font-size: 1.12rem; color: var(--ink-soft); }
+    .scroll-hint { margin: 1.4em 0 0; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+    .scroll-hint::after { content: ' ↓'; display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-hint::after { animation: none; }
+    }
+    .facts, .steps { padding-left: 1.2em; margin: 0.4em 0 0.8em; }
+    .facts li, .steps li { margin-bottom: 0.4em; }
+    .steps li::marker { font-weight: 700; color: var(--coral); }
+    .note { font-size: 0.92rem; color: var(--ink-soft); background: rgba(31, 154, 140, 0.08); padding: 0.7em 0.9em; border-radius: 12px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2em 0; }
+    .chips, .seg, .pad-inline { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.6em 0 0.8em; }
+    .chips button[aria-pressed='true'], .seg button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .info { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0.6em 0 0.8em; font-size: 0.95rem; }
+    .info h4 { margin: 0 0 0.3em; font: 700 1rem var(--display); }
+    .status:empty { display: none; }
+    .status { margin: 0.6em 0; padding: 10px 12px; border-radius: 12px; font-size: 0.92rem; background: #fff; border-left: 4px solid var(--teal); }
+    .status.bad { border-left-color: var(--bad); }
+    .slider { display: block; margin: 0.6em 0; font-weight: 600; }
+    .readouts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.4em 0 0.8em; }
+    .readouts div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; min-width: 96px; }
+    .readouts dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+    .readouts dd { margin: 0; font: 700 1.1rem var(--ui); font-variant-numeric: tabular-nums; }
+    :is(.no-js, .no-webgl) .chapter { min-height: 0; padding: 24px 16px; display: block; }
+    :is(.no-js, .no-webgl) .card { position: static; max-height: none; margin: 0 auto; }
+    :is(.no-js, .no-webgl) .chapter :is(.chips, .seg, .pad-inline, .readouts, .slider, [data-land], [data-part-info], [data-spot-info], .status) { display: none; }
+    @media (max-width: 800px) {
+      .chapter { display: flex; flex-direction: column; padding: 0 8px; min-height: 180vh; }
+      .chapter .card { margin-top: auto; position: sticky; top: auto; bottom: 0; width: 100%; max-height: 50vh; border-radius: 18px 18px 0 0; padding: 18px 16px; }
+      .hero .card { max-height: 70vh; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+# Git hooks. Opt in with `pnpm exec lefthook install`.
+# https://lefthook.dev
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: ultracite
+      run: pnpm exec ultracite fix
+      glob: ['*.{js,jsx,ts,tsx,json,jsonc,css}']
+      stage_fixed: true
+
+    # Check-only: markdownlint-cli2 always lints its configured globs, so an
+    # autofix here would also rewrite files the commit never staged.
+    # Run `pnpm run lint:md:fix` to fix.
+    # Gates only findings this commit introduces. Skipped before the first
+    # commit: --staged needs a HEAD to diff against.
+    - name: fallow
+      run: if git rev-parse -q --verify HEAD >/dev/null; then pnpm exec fallow audit --staged; fi
+      glob: '*.{js,jsx,ts,tsx,astro,mjs,cjs}'
+
+    - name: markdownlint
+      run: pnpm run lint:md
+      glob: '*.md'
+
+    - name: yamllint
+      run: pnpm run lint:yaml
+      glob: ['*.yml', '*.yaml']
+
+    - name: actionlint
+      run: pnpm run lint:actions
+      glob: '.github/workflows/*.{yml,yaml}'
+
+    - name: cspell
+      run: pnpm exec cspell --config .config/cspell.json --no-progress --no-must-find-files {staged_files}
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --config .config/commitlint.config.ts --edit {1}
