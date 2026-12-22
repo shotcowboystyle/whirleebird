@@ -1,0 +1,19 @@
+name: Setup
+description: Install Node, pnpm, uv and the project's dependencies
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+
+    # Runs yamllint and actionlint (`uvx`); it publishes no major-version tags.
+    - uses: astral-sh/setup-uv@v10.4.2
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

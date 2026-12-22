@@ -1,0 +1,31 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="steer" number={9} title="Steer">
+  <h2>Steer a dual-line kite</h2>
+  <p><q>Pull your right hand back and the right side of the kite tilts toward you, catches more wind, and turns right.</q> Hold one hand back and it loops until you even your hands out. <cite class="src">Kite Guys</cite></p>
+  <p>The coloured dome is the <b>wind window</b>. The <b>power zone</b>, straight in front of you near the ground, gives maximum speed and pull. At the <b>edges</b> (far left, far right and overhead) the kite slows down, loses power and almost hovers.</p>
+  <div class="chips" role="group" aria-label="Manoeuvre">
+    <button type="button" data-maneuver="turn">Turn</button>
+    <button type="button" data-maneuver="loop">Loop</button>
+    <button type="button" data-maneuver="eight">Figure-8</button>
+    <button type="button" data-maneuver="land">Land at the edge</button>
+  </div>
+  <div class="pad-inline">
+    <button type="button" class="hold" data-hold="left">◀ Left hand back</button>
+    <button type="button" class="hold" data-hold="right">Right hand back ▶</button>
+  </div>
+  <dl class="readouts">
+    <div><dt>Zone</dt><dd data-readout="zone">–</dd></div>
+    <div><dt>Line twists</dt><dd data-readout="twists">0</dd></div>
+  </dl>
+  <div class="status" data-status aria-live="polite"></div>
+  <ul class="facts">
+    <li><q>Small flicks of the wrist. Hands close to the chest. Let the kite respond before you ask it for more.</q></li>
+    <li>Before every flight, lay both lines out and confirm they're exactly the same length. A stretched line makes the kite pull to one side. Spectra or Dyneema lines don't stretch. <cite class="src">Kite Guys</cite></li>
+    <li>Uneven lines make the kite spin toward the shorter line. Fly loops instead of spinning circles, and keep the kite downwind while you learn. <cite class="src">AKA web</cite></li>
+    <li>To land, steer to the far left or right edge until the kite runs out of power, then walk toward it and let it settle. <cite class="src">Kite Guys</cite></li>
+    <li>Stay away from spectators, and never fly in crowded areas. <cite class="src">AKA web</cite> Tricks like axels, fades and yo-yos come later. <q>Give it one afternoon.</q></li>
+  </ul>
+</Chapter>

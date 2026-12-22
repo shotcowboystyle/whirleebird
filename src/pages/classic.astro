@@ -1,0 +1,58 @@
+---
+import '~/styles/base-meadow.css';
+import Anatomy from '~/components/classic/chapters/Anatomy.astro';
+import Climb from '~/components/classic/chapters/Climb.astro';
+import Crash from '~/components/classic/chapters/Crash.astro';
+import EveryWind from '~/components/classic/chapters/EveryWind.astro';
+import Hero from '~/components/classic/chapters/Hero.astro';
+import Land from '~/components/classic/chapters/Land.astro';
+import Launch from '~/components/classic/chapters/Launch.astro';
+import Setup from '~/components/classic/chapters/Setup.astro';
+import Spot from '~/components/classic/chapters/Spot.astro';
+import Steer from '~/components/classic/chapters/Steer.astro';
+import Styles from '~/components/classic/chapters/Styles.astro';
+import Tangles from '~/components/classic/chapters/Tangles.astro';
+import Wind from '~/components/classic/chapters/Wind.astro';
+import Footer from '~/components/classic/Footer.astro';
+import Scene from '~/components/meadow/Scene.astro';
+import TopBar from '~/components/meadow/TopBar.astro';
+import Simulator from '~/components/simulator/Simulator.astro';
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout title="Whirleebird — Learn to fly a kite" theme="meadow">
+  <Scene />
+  <TopBar home="#top">
+    <nav aria-label="Chapters">
+      <ol class="progress"></ol>
+    </nav>
+    <button class="sound" type="button" aria-pressed="false" title="Wind sound">
+      <span class="sr-only">Wind sound</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" /><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+    <a class="to-sim" href="#simulator">Simulator</a>
+  </TopBar>
+
+  <main>
+    <Hero />
+    <Anatomy />
+    <Styles />
+    <Wind />
+    <Spot />
+    <Setup />
+    <Launch />
+    <Climb />
+    <EveryWind />
+    <Steer />
+    <Crash />
+    <Tangles />
+    <Land />
+    <Simulator />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  import '~/scripts/classic';
+</script>

@@ -1,0 +1,9 @@
+{
+  // Run by the release workflow.
+  "entry": [".config/lighthouserc.cjs"],
+  "ignorePatterns": [".agents/**", ".claude/**"],
+  // Runs the Python linters; installed on the machine, not from npm.
+  "ignoreBinaries": ["uvx"],
+  // CRAP scores need coverage data. The browser code is covered by Playwright, which fallow can't see.
+  "health": { "maxCrap": 0 },
+}

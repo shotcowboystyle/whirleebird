@@ -1,0 +1,43 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="styles" number={2} title="Kite styles" wide>
+  <h2>Kite styles and the wind they like</h2>
+  <p>A single-line kite <q>goes up and stays there</q>. A dual-line kite <q>goes where you tell it.</q> <cite class="src">Kite Guys</cite></p>
+  <div class="chips" role="group" aria-label="Kite style">
+    <button type="button" data-style="diamond" aria-pressed="true">Diamond</button>
+    <button type="button" data-style="delta" aria-pressed="false">Delta</button>
+    <button type="button" data-style="sled" aria-pressed="false">Sled</button>
+    <button type="button" data-style="box" aria-pressed="false">Box</button>
+    <button type="button" data-style="parafoil" aria-pressed="false">Parafoil</button>
+    <button type="button" data-style="sport" aria-pressed="false">Sport (2-line)</button>
+  </div>
+  <div class="style-info" data-style-info aria-live="polite"></div>
+  <p class="note">Starting out? Try a nylon delta, Eddy or sled. <cite class="src">AKA</cite> If you only own one kite, make it a delta or a diamond. <cite class="src">WindUp</cite> Fighter kites are the hardest to fly. <cite class="src">AKA</cite></p>
+  <h3>More styles</h3>
+  <div class="cards">
+    <figure><img src="/assets/card-rokkaku.jpg" alt="Illustration of a six-sided rokkaku kite with a red circle" loading="lazy" width="400" height="300" /><figcaption><b>Rokkaku</b> means "six corners": a 4–7 ft Japanese fighter kite with a four-leg bridle. <cite class="src">AKA</cite> Its large surface also makes it a good platform for kite aerial photography. <cite class="src">Into The Wind</cite></figcaption></figure>
+    <figure><img src="/assets/card-edo.jpg" alt="Illustration of a rectangular Japanese Edo kite painted with a warrior face" loading="lazy" width="400" height="300" /><figcaption><b>Edo</b>: a bowed bamboo frame holding a sheet of washi paper. <q>The slight curve of the frame gives the picture its lift.</q> Flat kites like this need tails. <cite class="src">Designboom · AKA</cite></figcaption></figure>
+    <figure><img src="/assets/card-delta-conyne.jpg" alt="Illustration of a delta conyne kite: a triangular box cell with delta wings" loading="lazy" width="400" height="300" /><figcaption><b>Delta conyne</b>: a box kite with delta wings. It <q>combine[s] the stability of the box design with lots of extra lifting power</q> from the wings. <cite class="src">My Best Kite</cite></figcaption></figure>
+    <figure><img src="/assets/card-giant.jpg" alt="Illustration of a giant inflatable whale kite hanging from a lifter kite over a beach crowd" loading="lazy" width="400" height="300" /><figcaption><b>Giants and inflatables</b>: Mega-kites cover about 900 m² and are anchored by <q>a dump truck with a load of bricks</q>. Inflatables can't hold a line angle on their own, so they hang from a lifter kite. Japan's Sagami Shindo needs a team of 80–100 people and at least 22 mph of wind. <cite class="src">My Best Kite</cite></figcaption></figure>
+  </div>
+</Chapter>
+
+<style is:global>
+  @layer components {
+    .style-info { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .style-info h4 { font: 800 1.2rem var(--display); margin: 0 0 0.2em; }
+    .range { position: relative; height: 26px; margin: 10px 0 18px; border-radius: 8px; background: linear-gradient(90deg, #cfd6de 0 12.9%, #b8e3c8 12.9% 58%, #f4c7a8 58% 100%); }
+    .range i { position: absolute; top: -3px; bottom: -3px; border-radius: 8px; background: var(--coral); opacity: 0.85; border: 2px solid #fff; }
+    .range span { position: absolute; top: 28px; font-size: 0.68rem; color: var(--ink-soft); transform: translateX(-50%); }
+    .dots { letter-spacing: 2px; color: var(--sun); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cards figure { margin: 0; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    .cards img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+    .cards figcaption { padding: 10px 12px; font-size: 0.86rem; }
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  }
+</style>

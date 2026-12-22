@@ -1,0 +1,79 @@
+---
+import { SPOTS } from '~/data/world';
+
+/** Where a spot (z in metres, trees at -110) sits on the 300-unit wide schematic, in percent. */
+const spotLeft = (z: number) => ((20 + ((z + 110) / 272) * 260) / 300) * 100;
+---
+
+<section class="stage" id="stage" aria-label="The kite, drawn in three dimensions. Drag to turn it.">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="floor" id="floor" aria-hidden="true"></div>
+  <div class="kite-shadow" id="shadow" aria-hidden="true"></div>
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+  <div class="parts" id="parts" role="radiogroup" aria-label="Kite part" hidden></div>
+  <div class="schematic" id="schematic" hidden>
+    <svg viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 36H296" />
+      <path d="M12 36l5-14 5 14M22 36l5-17 5 17M32 36l4-12 4 12" />
+      <path d="M196 36v-9m-4 3a4 5 0 1 1 8 0a4 5 0 1 1-8 0" />
+      <path d="M268 36V16m-5 2h10M263 18q-20 6-40 0" />
+      <path class="road" d="M276 36h18" />
+      <path d="M52 12h26m-5-4 5 4-5 4" />
+    </svg>
+    <span class="label wind-word" aria-hidden="true">wind</span>
+    <div class="spots" role="radiogroup" aria-label="Where to stand" id="spots">
+      {SPOTS.map(({ id, z }) => (
+        <button type="button" class="spot" role="radio" aria-checked="false" tabindex="-1" data-value={id} aria-label={`Spot ${id}`} title={`Spot ${id}`} style={`left:${spotLeft(z)}%`}>{id}</button>
+      ))}
+    </div>
+  </div>
+  <div class="fallback">
+    <svg viewBox="0 0 200 260" width="200" height="260" role="img" aria-label="A diamond kite with a tail">
+      <path d="M100 14 168 96 100 190 32 96Z" fill="#e76f51" />
+      <path d="M100 14 32 96 100 190Z" fill="#264653" opacity=".16" />
+      <path d="M100 14v176M32 96h136" stroke="#264653" stroke-width="1.6" fill="none" />
+      <path d="M100 190c-14 16 14 24 0 40s10 18 2 26" stroke="#264653" stroke-width="1.4" fill="none" />
+    </svg>
+    <p>The 3D kite needs WebGL. <a href="/classic.html">Open the classic guide</a></p>
+  </div>
+  <p class="orbit-hint label" aria-hidden="true"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8" ry="3.2" /><path d="M15.5 5.2l2.2 2.2-2.9.9" /></svg>drag to orbit</p>
+</section>
+
+<style is:global>
+  @layer components {
+    .stage { grid-area: stage; position: relative; min-height: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
+    .stage.drag { cursor: grabbing; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sun { position: absolute; left: 50%; top: 47%; width: min(62%, 470px, 80dvh); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(231, 111, 81, 0.12) 0%, rgba(231, 111, 81, 0.075) 52%, rgba(231, 111, 81, 0) 71%); pointer-events: none; }
+    .floor { position: absolute; left: 50%; top: 0; width: 72%; height: 1px; background: linear-gradient(90deg, rgba(38, 70, 83, 0), rgba(38, 70, 83, 0.2), rgba(38, 70, 83, 0)); pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease); }
+    .kite-shadow { position: absolute; left: 0; top: 0; width: 200px; aspect-ratio: 7.6; border-radius: 50%; background: radial-gradient(closest-side, rgba(38, 56, 64, 0.26), rgba(38, 56, 64, 0.1) 55%, rgba(38, 56, 64, 0)); pointer-events: none; opacity: 0; will-change: transform, opacity; }
+    .floor.on { opacity: 1; }
+    .leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .leaders line { stroke: var(--indigo); stroke-width: 0.8; opacity: 0.38; }
+    .leaders circle { fill: var(--paper); stroke: var(--indigo); stroke-width: 1; }
+    .leaders .on { stroke: var(--coral); opacity: 1; }
+    .parts { position: absolute; inset: 0; pointer-events: none; }
+    .part { position: absolute; right: 2px; transform: translateY(-50%); pointer-events: auto; appearance: none; border: 0; background: none; cursor: pointer; padding: 5px 2px; font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--indigo-soft); border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
+    .part:hover { color: var(--indigo); }
+    .part[aria-checked='true'] { color: var(--indigo); border-bottom-color: var(--coral); }
+    .schematic { position: absolute; left: 4%; right: 4%; bottom: 5%; height: 44px; }
+    .schematic svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .schematic path { fill: none; stroke: var(--indigo); stroke-width: 1; opacity: 0.55; vector-effect: non-scaling-stroke; }
+    .schematic .road { stroke-width: 3; opacity: 0.3; }
+    .wind-word { position: absolute; left: 17%; top: -12px; font-size: 8.5px; }
+    .spot { appearance: none; position: absolute; top: 36px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 1px solid var(--indigo); background: var(--paper); cursor: pointer; font-family: var(--sans); font-size: 10px; font-weight: 500; display: grid; place-items: center; padding: 0; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+    .spot[aria-checked='true'] { background: var(--coral); border-color: var(--coral); color: #24130d; }
+    .orbit-hint { position: absolute; right: 0; bottom: 4px; display: flex; align-items: center; gap: 8px; transition: opacity 0.8s; pointer-events: none; }
+    .orbit-hint svg { width: 18px; height: 18px; fill: none; stroke: var(--indigo-soft); stroke-width: 1.1; }
+    .stage.moved .orbit-hint { opacity: 0.35; }
+    .fallback { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-size: 15px; color: var(--text); text-align: center; }
+    .fallback svg { height: min(60%, 300px); width: auto; }
+    :is(.no-webgl, .no-js) .fallback { display: flex; }
+    :is(.no-webgl, .no-js) .stage :is(canvas, .orbit-hint, .parts, .schematic, .leaders, .floor, .kite-shadow) { display: none !important; }
+    :is(.no-webgl, .no-js) .stage { cursor: default; touch-action: auto; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .schematic { bottom: 9%; }
+    }
+  }
+</style>

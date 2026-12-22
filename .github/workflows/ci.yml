@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint, Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # fallow audit diffs against origin/main
+
+      - uses: ./.github/actions/setup
+
+      - name: Lint (ultracite)
+        run: pnpm run check
+
+      - name: Lint markdown
+        run: pnpm run lint:md
+
+      - name: Lint YAML
+        run: pnpm run lint:yaml
+
+      - name: Lint workflows
+        run: pnpm run lint:actions
+
+      - name: Spell check
+        run: pnpm run lint:spell
+
+      - name: Unit tests (Vitest)
+        run: pnpm run test:unit
+
+      - name: Type check (Astro & TS)
+        run: pnpm run check:types
+
+      # After astro check: it runs `astro sync`, which fallow needs for .astro types.
+      - name: Dead code & complexity (fallow, changed files only)
+        run: pnpm run lint:dead
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Build & E2E tests (Playwright)
+        run: pnpm run test:e2e
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+  # Every PR declares its release impact (`pnpm changeset`, or
+  # `pnpm changeset --empty` for none). The Version Packages PR is exempt.
+  changeset:
+    name: Changeset present
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'changeset-release/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+
+      - name: Check for changeset
+        run: pnpm exec changeset status --since=origin/main

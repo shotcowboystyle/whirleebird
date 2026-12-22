@@ -1,0 +1,53 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="tangles" number={11} title="Tangles & knots" wide>
+  <h2>Tangles and knots</h2>
+  <p><q>Tangles happen… It's inevitable.</q> <cite class="src">Kites In The Sky</cite></p>
+  <div class="two-col">
+    <div>
+      <h3>Prevent</h3>
+      <ul class="facts">
+        <li>Fly in open areas, in moderate steady winds of 5–15 mph.</li>
+        <li>Use good line and a good winder. Keep spare line wound up, not trailing. Wind it evenly and not too tightly. <cite class="src">Kites In The Sky</cite></li>
+        <li><q>Never, not ever, put a pile of string on the ground.</q> If you do, re-pile it from the kite end and wind from the top. <cite class="src">Kite Plan Base</cite></li>
+        <li><q>Twists are tangles waiting to happen.</q> Wind the line through a carabiner to strip them out. Use a figure-8 wind on card winders. On ring winders, switch hands every few turns. <cite class="src">Kite Plan Base</cite></li>
+        <li>Crossed lines with another flier? Don't yank. Walk toward each other and the wrap slides down to your hands. <cite class="src">AKA web</cite></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Untangle</h3>
+      <ol class="steps">
+        <li>Keep knots loose. Tight knots get harder.</li>
+        <li>Pull gently, never yank. Keep pulling loops away from each other.</li>
+        <li>For tight spots use needle-nose pliers, a blunt needle, a comb, or a skewer. Insert it, wiggle, and pull one strand.</li>
+        <li>Team up: one person holds the knot open while another works it.</li>
+        <li>Last resort: cut out the tangle and repair the line.</li>
+      </ol>
+      <p class="src-line">Carry a hip bag with scissors, tape and spare line. <q>Be someone's hero!</q> <cite class="src">Kites In The Sky</cite></p>
+    </div>
+  </div>
+  <h3>Knots worth knowing</h3>
+  <dl class="knots">
+    <div><dt>Lark's head</dt><dd><q>Most widely used knot in kiting today.</q> The standard way to connect line to kite.</dd></div>
+    <div><dt>Overhand loop</dt><dd>A loop in the end of the flying line, for a lark's head to grip.</dd></div>
+    <div><dt>Knotted loop</dt><dd><q>Easiest way of joining lines to kites.</q></dd></div>
+    <div><dt>Prusik</dt><dd>The neat, adjustable part of a bridle. Not a double lark's head.</dd></div>
+    <div><dt>Butterfly loop</dt><dd>A loop in the middle of a line, for line laundry or anchoring. Unties easily even after heavy load.</dd></div>
+    <div><dt>Double fisherman's</dt><dd><q>THE knot to use to tie two pieces of Spectra together.</q></dd></div>
+  </dl>
+  <p class="note">Anchor through a strap or carabiner. <q>Never tie off to a static object with the flying line. It will chafe and weaken.</q> <cite class="src">Kite Plan Base</cite></p>
+</Chapter>
+
+<style is:global>
+  @layer components {
+    .knots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.5em 0 1em; }
+    .knots div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+    .knots dt { font-weight: 700; }
+    .knots dd { margin: 0; font-size: 0.88rem; }
+    @media (max-width: 800px) {
+      .knots { grid-template-columns: 1fr; }
+    }
+  }
+</style>

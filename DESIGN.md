@@ -11,12 +11,12 @@ A quiet printed field guide: one flat paper page, one kite, one idea per screen.
 ## Brand assets (do not change)
 
 - Name "Whirleebird" and the kite mark used as favicon and in the masthead. (user)
-- Facts, source citations, chapter ids and their order, all from `src/data.js`. (user)
+- Facts, source citations, chapter ids and their order, from `src/data/` and `src/scripts/home/chapters/index.ts`. (user)
 - `classic.html` and the simulator behaviour: moved, never restyled. (user)
 
 ## Semantic roles
 
-Variables live in `src/home.css`. Values are there; this lists where each may be used.
+Variables live in `src/styles/theme.css` (the `paper` theme). Values are there; this lists where each may be used.
 
 - `--paper`: page background and the fill behind any control that sits on the stage. (user)
 - `--paper-2`: the Details layer only. No other surface gets a second tone. (agent)
@@ -29,7 +29,7 @@ Variables live in `src/home.css`. Values are there; this lists where each may be
 - Labels: `.label` is 10px, weight 500, wide tracking, uppercase. Kept at 10px because the reference specifies it. (user) Exception: the masthead links are 11px so they stay readable on phones. (user)
 - Numeral: outlined, transparent fill, sized by `--num`. Hero is `00`, chapters `01` to `12`. (agent)
 - Shape: circles for buttons and dots, full-radius pills for chips and selects, square tiles for pickers, square corners on the Details layer. No drop shadows except the kite's ground shadow. (agent)
-- Motion: `--ease` for every CSS transition, 0.3s for hover, 0.4 to 0.6s for layer and rail. Kite and camera move through GSAP in `src/home.js`. (agent)
+- Motion: `--ease` for every CSS transition, 0.3s for hover, 0.4 to 0.6s for layer and rail. Kite and camera move through GSAP in `src/scripts/home/stage/`. (agent)
 
 ## Layout rules
 
@@ -64,11 +64,11 @@ Plain HTML and CSS, no component library. Reuse these before drawing anything ne
 - `.dot`: rail step. Done = indigo fill, current = coral.
 - `.sheet`: the Details layer with header, paged body, footer and pager.
 - `.part`, `.spot`: on-stage radio items for anatomy labels and field markers.
-- `<cite class="src">`: source tag after a sourced sentence. Keep it on every sourced fact. Built by `c()` in `src/home/chapters.js`: AKA shows as "Kitefliers Assn." and AKA web as "kite.org" ("AKA" reads as "also known as"); the full source name is in `title`.
+- `<cite class="src">`: source tag after a sourced sentence. Keep it on every sourced fact. Built by `cite()` in `src/scripts/home/chapters/copy.ts`: AKA shows as "Kitefliers Assn." and AKA web as "kite.org" ("AKA" reads as "also known as"); the full source name is in `title`.
 
 ## Reference pages
 
-- `index.html` with `src/home.css`, `src/home.js`, `src/home/chapters.js`: built fully to these rules. Values and components follow this code.
+- `src/pages/index.astro` with `src/components/home/`, `src/scripts/home/` and `src/styles/base-home.css`: built fully to these rules. Values and components follow this code.
 
 ## User decisions
 
@@ -90,4 +90,4 @@ Plain HTML and CSS, no component library. Reuse these before drawing anything ne
 
 ## Not migrated
 
-- `classic.html` and `simulator.html` use `src/styles.css` (old look) on purpose. Remove this section only if they are ever restyled.
+- `classic.html` and `simulator.html` use the `meadow` theme and `src/styles/base-meadow.css` (old look) on purpose. Remove this section only if they are ever restyled.

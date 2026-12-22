@@ -1,0 +1,65 @@
+<aside class="sheet" id="sheet" role="dialog" aria-labelledby="sheetTitle" tabindex="-1" inert>
+  <header>
+    <p class="label" id="sheetTitle">Details</p>
+    <button type="button" class="ctl small" id="sheetClose" aria-label="Close details">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
+    </button>
+  </header>
+  <div class="sheet-body" id="sheetBody"><div class="pg" id="sheetPage"></div></div>
+  <footer>
+    <a class="label" id="sheetClassic" href="/classic.html">Classic guide →</a>
+    <div class="pager" id="pager">
+      <button type="button" class="ctl small" id="pgPrev" aria-label="Previous page of details">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+      </button>
+      <span class="label" id="pgNum" aria-live="polite">1 / 1</span>
+      <button type="button" class="ctl small" id="pgNext" aria-label="Next page of details">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
+      </button>
+    </div>
+  </footer>
+</aside>
+
+<style is:global>
+  @layer components {
+    .sheet { --indigo-soft: #4b646d; grid-column: 2; grid-row: 2 / 4; justify-self: start; z-index: 5; width: min(100%, max(46%, 340px)); min-height: 0; display: flex; flex-direction: column; background: var(--paper-2); border: 1px solid var(--hair); padding: clamp(12px, 2.4dvh, 22px) clamp(14px, 2vw, 26px); visibility: hidden; opacity: 0; transform: translateX(-28px); transition: opacity 0.4s var(--ease), transform 0.55s var(--ease), visibility 0s 0.55s; outline-offset: -4px; }
+    .sheet:focus-visible { outline: none; }
+    .sheet.open { visibility: visible; opacity: 1; transform: none; transition: opacity 0.4s var(--ease), transform 0.55s var(--ease); }
+    .sheet header, .sheet footer { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sheet header { padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+    .sheet footer { padding-top: 10px; border-top: 1px solid var(--hair); min-height: 47px; }
+    .sheet footer a { color: var(--indigo); letter-spacing: 0.2em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pager { flex: none; }
+    .sheet.fit { align-self: start; }
+    .sheet.fit .sheet-body { flex: none; padding-bottom: 14px; }
+    .sheet-body { flex: 1; min-height: 0; overflow: hidden; padding-top: 14px; }
+    .pg { display: flow-root; font-size: 15px; line-height: 1.5; color: #2f4d58; }
+    .pg > * { margin: 0 0 0.75em; }
+    .pg > :last-child { margin-bottom: 0; }
+    .pg h3 { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--indigo); margin: 0.4em 0 0.9em; }
+    .pg b { color: var(--indigo); font-weight: 600; }
+    .pg .fig { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; }
+    .pg .fig img { width: 88px; height: 66px; object-fit: cover; display: block; }
+    .pager { display: flex; align-items: center; gap: 10px; }
+    .pager .label { letter-spacing: 0.2em; color: var(--indigo); min-width: 4.4em; text-align: center; }
+    @media (min-width: 861px) and (min-height: 621px) {
+      .sheet { grid-row: 2; }
+    }
+    @media (max-width: 860px), (max-height: 620px) {
+      .sheet footer a { letter-spacing: 0.1em; white-space: nowrap; }
+    }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .sheet { grid-column: 1; grid-row: stage-start / panel-end; align-self: end; height: min(66dvh, 100%); width: auto; justify-self: stretch; margin: 0 -8px; transform: translateY(28px); padding: 12px 14px; }
+      .sheet.fit { align-self: end; height: auto; }
+    }
+    @media (max-height: 620px) and (orientation: landscape) {
+      .sheet { padding: 8px 14px; width: min(100%, max(46%, 300px)); }
+      .sheet-body { padding-top: 8px; }
+      .pg { font-size: 13.5px; line-height: 1.4; }
+      .pg > * { margin-bottom: 0.55em; }
+      .pg h3 { margin: 0.2em 0 0.6em; }
+      .pg .fig { grid-template-columns: 64px 1fr; }
+      .pg .fig img { width: 64px; height: 48px; }
+    }
+  }
+</style>

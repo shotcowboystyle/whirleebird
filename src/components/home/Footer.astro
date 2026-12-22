@@ -1,0 +1,16 @@
+<footer class="foot">
+  <p class="label">Every fact comes from a named source</p>
+  <div class="keys label"><span><kbd>←</kbd><kbd>→</kbd>chapter</span><span><kbd>Home</kbd><kbd>End</kbd>first, last</span><span><kbd>P</kbd>auto-play</span><span id="escKey"><kbd>Esc</kbd>close details</span></div>
+</footer>
+
+<style is:global>
+  @layer components {
+    .no-js .keys { display: none; }
+    .foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(8px, 1.6dvh, 18px); padding-top: clamp(8px, 1.6dvh, 16px); border-top: 1px solid var(--hair); }
+    .keys { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+    .keys kbd { font-family: var(--sans); font-size: 9px; border: 1px solid var(--hair); border-radius: 3px; padding: 2px 5px; margin-right: 4px; letter-spacing: 0.08em; color: var(--indigo); }
+    @media (max-width: 860px), (max-height: 620px) {
+      .foot { display: none; }
+    }
+  }
+</style>

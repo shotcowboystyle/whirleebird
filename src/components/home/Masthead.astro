@@ -1,0 +1,49 @@
+---
+import BrandMark from '~/components/common/BrandMark.astro';
+---
+
+<header class="head">
+  <a class="brand" href="#hero" aria-label="Whirleebird, back to the start">
+    <BrandMark kite="#e76f51" ink="#264653" spar={1.4} tail={1.2} />
+    <span>
+      <span class="kicker label">A field guide to flying kites</span>
+      <span class="title">Whirleebird</span>
+    </span>
+  </a>
+  <div class="head-right">
+    <p class="head-note">Twelve quiet chapters, one kite.</p>
+    <nav class="links label" aria-label="Other pages">
+      <a href="/simulator.html">Simulator</a>
+      <a href="/classic.html">Classic<span class="wide"> version</span></a>
+    </nav>
+  </div>
+</header>
+
+<style is:global>
+  @layer components {
+    .head { grid-area: head; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand svg { width: clamp(28px, 4.4dvh, 38px); height: auto; flex: none; }
+    .brand > span { display: flex; flex-direction: column; }
+    .kicker { margin-bottom: 6px; }
+    .title { font-size: clamp(22px, min(2.6vw, 4.4dvh), 36px); line-height: 1.05; letter-spacing: 0.01em; }
+    .head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .head-note { font-size: 14px; line-height: 1.4; color: var(--indigo-soft); font-style: italic; }
+    .links { display: flex; gap: 22px; }
+    .links a { color: var(--indigo); font-size: 11px; letter-spacing: 0.26em; padding: 4px 0; text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color 0.3s; }
+    .links a:hover { border-color: var(--coral); }
+    @media (max-width: 860px), (max-height: 620px) {
+      .head-note { display: none; }
+      .head { align-items: center; }
+      .kicker { display: none; }
+      .links { gap: 14px; }
+      .links .wide { display: none; }
+      .links a { letter-spacing: 0.12em; white-space: nowrap; }
+    }
+    @media (max-height: 620px) and (orientation: landscape) {
+      .links .wide { display: inline; }
+      .title { font-size: 20px; }
+      .brand svg { width: 24px; }
+    }
+  }
+</style>

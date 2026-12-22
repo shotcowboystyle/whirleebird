@@ -1,0 +1,28 @@
+// markdownlint-cli2 config. Run: pnpm run lint:md (add --fix to autofix)
+{
+  "config": {
+    "default": true,
+    // Prose wraps are the author's call; long URLs and tables break this rule.
+    "MD013": false,
+    // Duplicate headings are fine under different parents (changelogs, docs).
+    "MD024": { "siblings_only": true },
+    // Changesets start with frontmatter and a sentence, not an H1.
+    "MD041": false,
+    // Raw HTML is allowed.
+    "MD033": false,
+    // Bold footers/captions are emphasis, not headings.
+    "MD036": false,
+  },
+  "globs": ["**/*.md"],
+  "ignores": [
+    ".agents",
+    ".claude/skills",
+    ".claude/worktrees",
+    "node_modules",
+    ".fallow",
+    "dist",
+    ".astro",
+    // A prompt kept as it was written.
+    "docs/redesign-prompt.md",
+  ],
+}

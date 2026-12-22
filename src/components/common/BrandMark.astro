@@ -1,0 +1,17 @@
+---
+interface Props {
+  kite: string;
+  ink: string;
+  /** Stroke widths. */
+  spar: number;
+  tail: number;
+}
+
+const { kite, ink, spar, tail } = Astro.props;
+---
+
+<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path d="M16 2 27 13 16 24 5 13Z" fill={kite}></path>
+  <path d="M16 2v22M5 13h22" stroke={ink} stroke-width={spar} fill="none"></path>
+  <path d="M16 24c-2 2 2 3 0 5" stroke={ink} stroke-width={tail} fill="none"></path>
+</svg>

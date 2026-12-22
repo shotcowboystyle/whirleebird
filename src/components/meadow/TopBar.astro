@@ -1,0 +1,42 @@
+---
+import BrandMark from '~/components/common/BrandMark.astro';
+
+interface Props {
+  /** Where the logo leads. */
+  home: string;
+}
+
+const { home } = Astro.props;
+---
+
+<header class="topbar">
+  <a class="brand" href={home} aria-label="Whirleebird home">
+    <BrandMark kite="#ff7a59" ink="#26303b" spar={1.6} tail={1.4} />
+    Whirleebird
+  </a>
+  <slot />
+</header>
+
+<style is:global>
+  @layer components {
+    .topbar { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 10px clamp(12px, 3vw, 28px); pointer-events: none; }
+    .topbar > * { pointer-events: auto; }
+    .brand { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; background: var(--paper); padding: 6px 12px 6px 8px; border-radius: 999px; backdrop-filter: blur(10px); }
+    .brand svg { width: 26px; height: 26px; }
+    .topbar nav { margin-left: auto; }
+    .progress { display: flex; gap: 6px; list-style: none; margin: 0; padding: 8px 10px; background: var(--paper); border-radius: 999px; backdrop-filter: blur(10px); }
+    .progress a { display: block; width: 10px; height: 10px; border-radius: 50%; background: rgba(31, 42, 55, 0.22); }
+    .progress a[aria-current='step'] { background: var(--coral); transform: scale(1.3); }
+    .sound, .to-sim { border: 0; background: var(--paper); backdrop-filter: blur(10px); border-radius: 999px; height: 38px; font: 600 0.9rem var(--ui); color: var(--ink); cursor: pointer; }
+    .sound { width: 38px; display: grid; place-items: center; }
+    .sound svg { width: 20px; height: 20px; fill: var(--ink); }
+    .sound[aria-pressed='false'] .waves { opacity: 0.2; }
+    .to-sim { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; }
+    :is(.no-js, .no-webgl) :is(.to-sim, .sound) { display: none; }
+    .no-js .progress { display: none; }
+    @media (max-width: 800px) {
+      .progress { display: none; }
+    }
+    .page-links { display: flex; gap: 8px; }
+  }
+</style>

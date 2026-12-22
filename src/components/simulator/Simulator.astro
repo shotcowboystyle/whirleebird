@@ -1,0 +1,92 @@
+<section class="sim" data-chapter="sim" data-title="Simulator" id="simulator" aria-label="Kite flight simulator">
+  <details class="sim-panel" open>
+    <summary><h2>Flight simulator</h2><span class="sim-toggle" aria-hidden="true"></span></summary>
+    <p class="sim-help" data-sim-help></p>
+    <div class="sim-grid">
+      <label>Kite <select data-cfg="kite"></select></label>
+      <label>Wind <select data-cfg="pattern"></select></label>
+      <label>Wind speed <output data-cfg-out="mean"></output><input type="range" min="0" max="35" step="1" data-cfg="mean" /></label>
+      <label>Line length <output data-cfg-out="lineLength"></output><input type="range" min="20" max="200" step="5" data-cfg="lineLength" /></label>
+      <label data-single>Tail <output data-cfg-out="tail"></output><input type="range" min="0" max="7" step="1" data-cfg="tail" /></label>
+      <label data-single>Tow point <output data-cfg-out="tow"></output><input type="range" min="-1" max="1" step="0.5" data-cfg="tow" /></label>
+      <label class="check"><input type="checkbox" data-cfg="nearTrees" /> Stand close behind the trees</label>
+      <label class="check" data-dual><input type="checkbox" data-cfg="unequal" /> Uneven lines</label>
+    </div>
+  </details>
+  <div class="hud" aria-live="off">
+    <div><span>Wind</span><b data-hud="wind">–</b><small data-hud="force"></small></div>
+    <div><span>Altitude</span><b data-hud="alt">–</b></div>
+    <div><span>Line</span><b data-hud="line">–</b></div>
+    <div class="tension"><span>Tension</span><i><em data-hud="tension"></em></i></div>
+    <div data-dual><span>Zone</span><b data-hud="zone">–</b></div>
+    <div data-dual><span>Twists</span><b data-hud="twists">0</b></div>
+    <p class="warn" data-hud="warn"></p>
+  </div>
+  <div class="pad">
+    <button type="button" class="btn primary" data-sim="launch">Launch from the hand</button>
+    <button type="button" class="btn" data-sim="long" data-single>Long-line launch</button>
+    <div class="holds" data-single>
+      <button type="button" class="hold" data-hold="out" aria-keyshortcuts="ArrowDown S">Let out <kbd>↓</kbd></button>
+      <button type="button" class="hold" data-hold="in" aria-keyshortcuts="ArrowUp W">Take in <kbd>↑</kbd></button>
+      <button type="button" class="hold" data-hold="pump" aria-keyshortcuts="Space">Pump <kbd>Space</kbd></button>
+    </div>
+    <div class="holds" data-dual>
+      <button type="button" class="hold big" data-hold="left" aria-keyshortcuts="ArrowLeft A">◀ Left <kbd>←</kbd></button>
+      <button type="button" class="hold big" data-hold="right" aria-keyshortcuts="ArrowRight D">Right ▶ <kbd>→</kbd></button>
+    </div>
+  </div>
+  <div class="crash-card" data-crash-card hidden role="alertdialog" aria-labelledby="crash-title">
+    <h3 id="crash-title" data-crash="title"></h3>
+    <p data-crash="what"></p>
+    <p class="fix" data-crash="fix"></p>
+    <p class="src-line"><cite class="src" data-crash="src"></cite></p>
+    <button type="button" class="btn primary" data-sim="relaunch">Try again</button>
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .sim > * { pointer-events: auto; }
+    .sim { position: relative; height: 100vh; height: 100svh; pointer-events: none; }
+    .sim-panel { position: absolute; top: 72px; left: clamp(12px, 3vw, 28px); width: 300px; max-height: calc(100% - 180px); overflow: auto; background: var(--paper); backdrop-filter: blur(14px); border-radius: var(--radius); padding: 16px 18px; box-shadow: 0 12px 40px rgba(31, 42, 55, 0.14); }
+    .sim-panel h2 { font-size: 1.4rem; margin: 0; }
+    .sim-panel summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; margin-bottom: 0.5em; }
+    .sim-panel summary::-webkit-details-marker { display: none; }
+    .sim-toggle::after { content: '–'; font: 700 1.2rem var(--ui); color: var(--ink-soft); }
+    .sim-panel:not([open]) .sim-toggle::after { content: 'Settings +'; font-size: 0.85rem; }
+    .sim-panel:not([open]) summary { margin: 0; }
+    .sim-help { font-size: 0.86rem; color: var(--ink-soft); }
+    .sim-grid { display: grid; gap: 10px; }
+    .sim-grid label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; font-size: 0.85rem; font-weight: 600; }
+    .sim-grid label > input[type='range'], .sim-grid label > select { grid-column: 1 / -1; }
+    .sim-grid label.check { display: flex; gap: 8px; font-weight: 500; }
+    .sim-grid output { font-weight: 500; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .hud { position: absolute; top: 72px; right: clamp(12px, 3vw, 28px); display: grid; grid-template-columns: repeat(2, auto); gap: 6px; background: rgba(31, 42, 55, 0.78); color: #fff; border-radius: 16px; padding: 12px 14px; font-variant-numeric: tabular-nums; max-width: 300px; }
+    .hud div { display: grid; }
+    .hud span { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+    .hud b { font-size: 1.05rem; }
+    .hud small { font-size: 0.72rem; opacity: 0.8; }
+    .hud .tension { grid-column: 1 / -1; }
+    .hud .tension i { display: block; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); overflow: hidden; margin-top: 4px; }
+    .hud .tension em { display: block; height: 100%; width: 0; background: var(--good); transition: width 0.1s; }
+    .hud .warn { grid-column: 1 / -1; margin: 0; color: var(--sun); font-weight: 700; font-size: 0.85rem; }
+    .hud .warn:empty { display: none; }
+    .pad { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; width: min(720px, 94vw); }
+    .pad .holds { display: flex; gap: 8px; }
+    .pad .hold { min-height: 52px; padding: 0 20px; font-size: 1rem; box-shadow: 0 6px 20px rgba(31, 42, 55, 0.18); }
+    .pad .hold.big { min-width: 140px; justify-content: center; }
+    .crash-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 92vw); background: #fff; border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 20px 60px rgba(31, 42, 55, 0.3); border-top: 6px solid var(--bad); }
+    .crash-card.good { border-top-color: var(--good); }
+    .crash-card .fix { background: rgba(31, 154, 140, 0.1); border-radius: 10px; padding: 8px 12px; }
+    :is(.no-js, .no-webgl) .sim { display: none; }
+    @media (max-width: 800px) {
+      .sim-panel { top: 60px; left: 8px; right: 8px; width: auto; max-height: 34vh; padding: 12px 14px; }
+      .sim-grid { grid-template-columns: 1fr 1fr; }
+      .hud { top: auto; bottom: 150px; right: 8px; left: 8px; max-width: none; grid-template-columns: repeat(4, auto); padding: 8px 10px; }
+      .hud small { display: none; }
+      .pad .hold { min-height: 56px; padding: 0 14px; }
+      .pad .hold.big { min-width: 44vw; }
+      .pad kbd { display: none; }
+    }
+  }
+</style>

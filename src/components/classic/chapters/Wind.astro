@@ -1,0 +1,34 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="wind" number={3} title="Read the wind">
+  <h2>Read the wind</h2>
+  <p>Sources differ on the ideal range. Most kites fly in 4–15 mph <cite class="src">AKA</cite>. Other guides say 5–15 <cite class="src">Ranger Rick</cite>, 8–15 <cite class="src">AKA web</cite>, 8–18 <cite class="src">WindUp</cite>, or 5–25 for most kites <cite class="src">Prof. Kite</cite>.</p>
+  <label class="slider">
+    <span>Wind speed: <output data-wind-out>10 mph</output></span>
+    <input type="range" min="0" max="35" step="1" value="10" data-wind />
+  </label>
+  <div class="beaufort" data-beaufort aria-live="polite"></div>
+  <h3>Find the wind's direction</h3>
+  <ul class="facts">
+    <li>Watch flags, banners, weather vanes, smoke, streamers and other kites. Or drop a few blades of grass.</li>
+    <li>Turn your face until the wind sounds the same in both ears.</li>
+    <li>Wind is named for where it comes <em>from</em>. <cite class="src">AKA</cite></li>
+  </ul>
+  <blockquote>"If the wind's in your face, you're in the wrong place!" — Archie Stewart <cite class="src">AKA</cite></blockquote>
+  <p class="note">A flag standing straight out means <q>you're in the zone</q> <cite class="src">WindUp</cite>, but for beginners it can also mean strong wind <cite class="src">Ranger Rick</cite>. A bright, still afternoon is the hardest kite day. A slightly grey, breezy day is better. <cite class="src">WindUp</cite></p>
+</Chapter>
+
+<style is:global>
+  @layer components {
+    .beaufort { display: grid; gap: 6px; background: #fff; border-radius: 14px; border: 1px solid var(--line); padding: 12px 14px; }
+    .beaufort .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+    .badge { font: 700 0.75rem var(--ui); text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; color: #fff; background: var(--good); }
+    .badge.too-little { background: #8a97a6; }
+    .badge.too-much { background: var(--bad); }
+    .fit { display: flex; flex-wrap: wrap; gap: 4px; }
+    .fit span { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: rgba(31, 154, 106, 0.12); color: #146b4a; }
+    .fit span.no { background: rgba(31, 42, 55, 0.06); color: #8a97a6; text-decoration: line-through; }
+  }
+</style>

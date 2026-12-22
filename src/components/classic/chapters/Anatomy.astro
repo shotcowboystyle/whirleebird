@@ -1,0 +1,18 @@
+---
+import Chapter from '../Chapter.astro';
+---
+
+<Chapter id="anatomy" number={1} title="Meet the kite">
+  <h2>Meet the kite</h2>
+  <p>A kite is <q>a tethered aircraft that generates lift to overcome gravity</q>. It's named after the hawk called a kite. <cite class="src">AKA</cite></p>
+  <div class="seg" role="group" aria-label="Kite to inspect">
+    <button type="button" data-anatomy="diamond" aria-pressed="true">Diamond</button>
+    <button type="button" data-anatomy="delta" aria-pressed="false">Delta</button>
+  </div>
+  <div class="info" data-part-info aria-live="polite"><strong>Tap a label on the kite</strong> to learn what each part does.</div>
+  <ul class="facts">
+    <li><b>Vents</b> relieve pressure; <b>vanes</b> stabilize the kite like a rudder.</li>
+    <li>Bridles range from none to 2, 3 or 4 legs. Some kites have more than 50 bridle lines.</li>
+    <li>Bridle line is usually the same strength as the flying line. <cite class="src">AKA</cite></li>
+  </ul>
+</Chapter>

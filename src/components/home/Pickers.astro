@@ -1,0 +1,64 @@
+---
+import { KITES } from '~/data/kites';
+import type { KiteId } from '~/data/kites';
+import { SAILS } from '~/scripts/home/sails';
+
+const ICONS: Record<KiteId, string> = {
+  box: 'M7 3H17V9H7ZM7 15H17V21H7ZM7 9V15M17 9V15',
+  delta: 'M12 4 22 18 12 15 2 18ZM12 4V15',
+  diamond: 'M12 2 20 10 12 22 4 10ZM12 2V22M4 10H20',
+  parafoil: 'M2 9Q12 3 22 9V13Q12 8 2 13ZM7 7.5V11M12 6.5V10.5M17 7.5V11',
+  sled: 'M5 4H19L17 20H7ZM9 4 10 20M15 4 14 20',
+  sport: 'M12 4 23 17 15 14 12 16 9 14 1 17ZM12 4V16',
+};
+---
+
+<div class="pickers">
+  <div class="picker">
+    <p class="label" id="kiteLabel">Kite · <span id="kiteName"></span></p>
+    <div class="tiles" role="radiogroup" aria-labelledby="kiteLabel" id="kitePick">
+      {Object.entries(KITES).map(([id, { name }]) => (
+        <button type="button" class="tile" role="radio" aria-checked="false" tabindex="-1" data-value={id} aria-label={name} title={name}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[id as KiteId]} /></svg>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="picker">
+    <p class="label" id="sailLabel">Sail · <span id="sailName"></span></p>
+    <div class="tiles" role="radiogroup" aria-labelledby="sailLabel" id="sailPick">
+      {Object.entries(SAILS).map(([id, { name }]) => (
+        <button type="button" class="tile" role="radio" aria-checked="false" tabindex="-1" data-value={id} aria-label={name} title={name}>
+          <canvas width="56" height="56" aria-hidden="true"></canvas>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @layer components {
+    .pickers { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: clamp(10px, 2.8dvh, 34px); flex: none; }
+    .picker .label { margin-bottom: 10px; white-space: nowrap; }
+    .picker .label span { color: var(--indigo); }
+    .tiles { display: flex; gap: 6px; }
+    .tile { appearance: none; width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; display: grid; place-items: center; box-shadow: 0 0 0 1px var(--hair); transition: transform 0.5s var(--ease), box-shadow 0.4s; }
+    .tile svg { width: 22px; height: 22px; fill: rgba(231, 111, 81, 0.2); stroke: var(--indigo); stroke-width: 1.1; stroke-linejoin: round; }
+    .tile canvas { width: 100%; height: 100%; display: block; }
+    .tile:hover:not([disabled]) { transform: translateY(-2px); }
+    .tile[aria-checked='true'] { box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--coral); }
+    .tile[aria-checked='true']::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: -7px; height: 1px; background: var(--coral); }
+    .tile[disabled] { cursor: default; opacity: 0.4; }
+    .tile[disabled][aria-checked='true'] { opacity: 1; }
+    :is(.no-webgl, .no-js) .pickers { display: none !important; }
+    @media (max-width: 860px), (max-height: 620px) {
+      .picker .label { display: none; }
+      .pickers { grid-column: 1 / -1; }
+      .pickers { margin-top: 12px; gap: 8px 14px; padding-bottom: 8px; }
+      .tile { width: 28px; height: 28px; }
+    }
+    @media (max-height: 620px) and (orientation: landscape) {
+      .pickers { margin-top: 10px; padding-bottom: 6px; }
+    }
+  }
+</style>
